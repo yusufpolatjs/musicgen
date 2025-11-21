@@ -1,0 +1,105 @@
+{
+  "expo": {
+    "name": "WhatWrap",
+    "slug": "WhatWrap",
+    "version": "1.2.2",
+    "orientation": "portrait",
+    "icon": "./logo.png",
+    "scheme": "whatwrap",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "entryPoint": "./App.js",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.whatwrapped.app",
+      "googleServicesFile": "./GoogleService-Info.plist"
+    },
+    "experiments": {
+      "tsconfigPaths": false
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-router",
+      "expo-av",
+      "@react-native-firebase/app",
+      "@react-native-firebase/messaging",
+      [
+        "react-native-fbsdk-next",
+        {
+          "appID": "1906932923428677",
+          "clientToken": "ca49c5296328aaa4a539f6a7847d837b",
+          "displayName": "WhatWrap",
+          "autoInitEnabled": true
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./src/assets/fonts/Unbounded-Black.ttf",
+            "./src/assets/fonts/Unbounded-Bold.ttf",
+            "./src/assets/fonts/Unbounded-ExtraBold.ttf",
+            "./src/assets/fonts/Unbounded-ExtraLight.ttf",
+            "./src/assets/fonts/Unbounded-Light.ttf",
+            "./src/assets/fonts/Unbounded-Medium.ttf",
+            "./src/assets/fonts/Unbounded-Regular.ttf",
+            "./src/assets/fonts/Unbounded-SemiBold.ttf"
+          ]
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          },
+          "android": {
+            "useAndroidX": true,
+            "enableJetifier": true,
+            "packagingOptions": {
+              "exclude": [
+                "**/support-compat/**",
+                "**/support-v4/**",
+                "**/support-core-utils/**",
+                "**/support-core-ui/**",
+                "**/support-media-compat/**",
+                "**/support-annotations/**"
+              ]
+            },
+            "proguardFiles": ["proguard-android.txt", "proguard-rules.pro"]
+          }
+        }
+      ],
+      [
+        "react-native-share",
+        {
+          "ios": ["fb", "instagram", "twitter", "tiktoksharesdk", "whatsapp"],
+          "android": [
+            "com.facebook.katana",
+            "com.instagram.android",
+            "com.twitter.android",
+            "com.zhiliaoapp.musically",
+            "com.whatsapp"
+          ],
+          "enableBase64ShareAndroid": true
+        }
+      ]
+    ],
+    "android": {
+      "package": "com.whatwrap.app",
+      "googleServicesFile": "./google-services.json",
+      "manifest": {
+        "meta-data": [
+          {
+            "android:name": "com.facebook.sdk.ApplicationId",
+            "android:value": "@string/facebook_app_id"
+          },
+          {
+            "android:name": "com.facebook.sdk.ClientToken",
+            "android:value": "@string/facebook_client_token"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+const FontAliases = 'Unbounded';
+
+export const FONTS = {
+  regular: FontAliases + '-Regular',
+  medium: FontAliases + '-Medium',
+  light: FontAliases + '-Light',
+  thin: FontAliases + '-Thin',
+  bold: FontAliases + '-Bold',
+  semibold: FontAliases + '-SemiBold',
+  extraBold: FontAliases + '-ExtraBold',
+  black: FontAliases + '-Black',
+};
+
+export const lightTheme = {
+  colors: {
+    background: '#FAFAFA',
+    surface: '#FAFAFA',
+    white: '#FFFFFF',
+    black: '#000000',
+    text: '#141414',
+    crossText: '#FAFAFA',
+    text05: '#14141405',
+    textSecondary: '#808080',
+    textTertiary: '#6F6F6F',
+    textBlack: '#000000',
+    textWhite: '#FFFFFF',
+    textGray: '#484848',
+    primary: '#00CA5E',
+    secondary: '#5856D6',
+    card: '#F2F2F7',
+    border: 'rgba(30,30,30,0.1)',
+    iconColor: '#000',
+    lineColor: '#E7E7E7',
+    primaryButton: '#FFFFFF',
+    primaryButtonText: '#00CA5E',
+    secondaryButtonText: '#FFFFFF',
+    mainPrimaryBlack: '#fff',
+    thirdButton: '#F3F3F3',
+    thirdButtonText: '#161616',
+    settingsBg: '#F3F3F3',
+    card005: 'rgba(28, 28, 30, 0.05)',
+    backgroundGray: '#F0F0F0',
+    buttonBackground: '#141414',
+    middleGray: '#484848',
+    longestMessageBg: '#ECECEC',
+    longestMessageBg05: 'rgba(236, 236, 236,0.5)',
+    longestMessageBg01: 'rgba(236, 236, 236,0.1)',
+    favoriteMessageBg: '#FFE2FE',
+    cardBackground: '#F1F1F1',
+    cardBorder: 'rgba(20, 20, 20, 0.03)',
+    llmColor: 'rgba(0, 0, 0,0.7)',
+    llmCardBackground: '#F1F1F1',
+    opacity01: 'rgba(0, 0, 0,0.1)',
+    premiumButton: '#961BFB',
+    mainTypeColor: {
+      romantic: {
+        color: ['#FFD6D6', '#FFE8E8'],
+        icon: '❤️',
+      },
+      friendship: {
+        color: ['#FFE082', '#FFF8E1'],
+        icon: '👯',
+      },
+      family: {
+        color: ['#F8BBD9', '#FCE4EC'],
+        icon: '🌸',
+      },
+      work: {
+        color: ['#D1C4E9', '#F3E5F5'],
+        icon: '💼',
+      },
+      group: {
+        color: ['#C8E6C9', '#E8F5E8'],
+        icon: '💬',
+      },
+    },
+  },
+};
+
+export const darkTheme = {
+  colors: {
+    background: '#080808',
+    surface: '#141414',
+    white: '#FFFFFF',
+    black: '#000000',
+    text: '#FAFAFA',
+    crossText: '#141414',
+    text05: '#FAFAFA05',
+    textSecondary: '#808080',
+    textTertiary: '#6F6F6F',
+    textBlack: '#000000',
+    textWhite: '#FFFFFF',
+    textGray: '#484848',
+    primary: '#00CA5E',
+    secondary: '#5E5CE6',
+    card: '#1C1C1E',
+    border: '#1E1E1E',
+    iconColor: '#fff',
+    lineColor: '#5D5D5D',
+    primaryButton: '#0B0B0B',
+    primaryButtonText: '#00CA5E',
+    secondaryButtonText: '#0B0B0B',
+    mainPrimaryBlack: '#0B0B0B',
+    thirdButton: '#202020',
+    thirdButtonText: '#FFFFFF',
+    settingsBg: '#121212',
+    card005: 'rgba(242, 242, 247, 0.05)',
+    backgroundGray: '#141414',
+    buttonBackground: '#FAFAFA',
+    middleGray: '#949494',
+    longestMessageBg: '#131313',
+    longestMessageBg05: 'rgba(19, 19, 19,0.5)',
+    longestMessageBg01: 'rgba(19, 19, 19,0.1)',
+    favoriteMessageBg: '#452244',
+    premiumButton: '#ffffff',
+    cardBackground: '#141414',
+    cardBorder: 'rgba(20, 20, 20, 0.03)',
+    llmColor: 'rgba(236, 236, 236,0.5)',
+    llmCardBackground: '#141414',
+    opacity01: 'rgba(255,255,255,0.1)',
+    mainTypeColor: {
+      romantic: {
+        color: ['#3F0000', '#040404'],
+        icon: '❤️',
+      },
+      friendship: {
+        color: ['#3F3100', '#040404'],
+        icon: '👯',
+      },
+      family: {
+        color: ['#3F003C', '#040404'],
+        icon: '🌸',
+      },
+      work: {
+        color: ['#14003F', '#040404'],
+        icon: '💼',
+      },
+      group: {
+        color: ['#003C3F', '#040404'],
+        icon: '💬',
+      },
+    },
+  },
+};
+
+const appTheme = {FONTS, lightTheme, darkTheme};
+
+export default appTheme;
