@@ -15,8 +15,8 @@ import {
   StatusBar,
   Alert,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {CameraRoll} from '@react-native-camera-roll/camera-roll';
+import { useNavigation } from '@react-navigation/native';
+import { CameraRoll } from '@react-native-camera-roll/camera-roll';
 import {
   AverageResponseTime,
   CommonPhrases,
@@ -42,9 +42,9 @@ import {
   TotalMedia,
   TotalMessage,
 } from '../layout';
-import {hp, RFValue, wp} from '../helpers/Responsive';
-import {FONTS, images, songs} from '../constants';
-import {observer} from 'mobx-react-lite';
+import { hp, RFValue, wp } from '../helpers/Responsive';
+import { FONTS, images, songs } from '../constants';
+import { observer } from 'mobx-react-lite';
 import SnapShotModal from './Modal/SnapShotModal';
 import ViewShot from 'react-native-view-shot';
 import RNFS from 'react-native-fs';
@@ -53,11 +53,11 @@ import Lang from '../language';
 /* import Sound from 'react-native-sound'; */
 import store from '../store/store';
 import LlmLayout from '../layout/LlmParticipantLayout';
-import {useMemo} from 'react';
-import {Audio} from 'expo-av';
+import { useMemo } from 'react';
+import { Audio } from 'expo-av';
 import LinearGradient from 'react-native-linear-gradient';
 
-const {width, height} = Dimensions.get('screen');
+const { width, height } = Dimensions.get('screen');
 
 // Helper fonksiyonlar - story data'sını kısaltmak için
 const createStoryItem = (id, Component, premiumKey, slideIndex) => ({
@@ -109,7 +109,7 @@ const createLLMStoryItem = (id, Component, premiumKey, slideIndex) => ({
 // Emoji hikayeleri için veri
 
 const StoryProgress = React.forwardRef(function StoryProgress(
-  {isLongPressed, done, activeIndex, index, onEnd, active, duration = 2000},
+  { isLongPressed, done, activeIndex, index, onEnd, active, duration = 2000 },
   ref,
 ) {
   const progress = React.useRef(new Animated.Value(-width / 3)).current;
@@ -142,7 +142,7 @@ const StoryProgress = React.forwardRef(function StoryProgress(
   );
 
   React.useEffect(() => {
-    const listener = progress.addListener(({value}) => {
+    const listener = progress.addListener(({ value }) => {
       longPressElapsedDuration.current = Math.abs(
         (value * duration) / progressWidth,
       );
@@ -543,10 +543,10 @@ const Slide = observer(
                     setLoading(true);
                     const uri = await shareViewShotRef.current.capture();
                     const timestamp = new Date().getTime();
-                    const fileName = `whatwrap_${timestamp}.png`;
+                    const fileName = `ChatMelody_${timestamp}.png`;
 
                     if (Platform.OS === 'ios') {
-                      await CameraRoll.save(uri, {type: 'photo'});
+                      await CameraRoll.save(uri, { type: 'photo' });
                       Alert.alert(Lang.Success_001, Lang.Success_002);
                     } else {
                       const destinationPath = `${RNFS.PicturesDirectoryPath}/${fileName}`;
@@ -624,7 +624,7 @@ const Slide = observer(
                 }}>
                 <Image
                   source={images.share}
-                  style={{width: wp(6), height: wp(6), tintColor: '#fff'}}
+                  style={{ width: wp(6), height: wp(6), tintColor: '#fff' }}
                   resizeMode="contain"
                 />
                 <Text
@@ -666,7 +666,7 @@ const Slide = observer(
             style={[
               StyleSheet.absoluteFillObject,
               {
-                transform: [{translateY: contentTranslateY}],
+                transform: [{ translateY: contentTranslateY }],
               },
             ]}>
             {store.alreadyPlayed > item.data[activeSlide]?.id
@@ -680,7 +680,7 @@ const Slide = observer(
           style={[
             {
               flexDirection: 'row',
-              transform: [{translateY: contentTranslateY}],
+              transform: [{ translateY: contentTranslateY }],
               height: Platform.OS === 'ios' ? hp(85) : hp(87.5),
               width: wp(100),
               overflow: 'hidden',
@@ -695,7 +695,7 @@ const Slide = observer(
               setIsLongPressed(true);
             }}
             onPress={() => goPrev(activeSlide - 1)}>
-            <View style={{flex: 1}} />
+            <View style={{ flex: 1 }} />
           </TouchableWithoutFeedback>
           <TouchableWithoutFeedback
             delayLongPress={200}
@@ -708,7 +708,7 @@ const Slide = observer(
             onPress={() =>
               goNext(activeSlide + 1, item?.data?.length > 0 ? false : true)
             }>
-            <View style={{backgroundColor: 'transparent', flex: 1}} />
+            <View style={{ backgroundColor: 'transparent', flex: 1 }} />
           </TouchableWithoutFeedback>
         </Animated.View>
 
@@ -807,12 +807,11 @@ const Slide = observer(
                 }}>
                 {item?.data?.length > 0
                   ? item.data[activeSlide]?.step +
-                    `${
-                      store.isPremium &&
-                      store.selectedSummaryData?.status === 'failed'
-                        ? '/2 '
-                        : '/3 '
-                    }`
+                  `${store.isPremium &&
+                    store.selectedSummaryData?.status === 'failed'
+                    ? '/2 '
+                    : '/3 '
+                  }`
                   : '3/3'}
               </Text>
               {item?.data?.length > 0 ? (
@@ -880,7 +879,7 @@ const Slide = observer(
                       borderWidth: 1,
                     },
                   ]}>
-                  <View style={{position: 'relative'}}>
+                  <View style={{ position: 'relative' }}>
                     <Animated.Image
                       style={{
                         width: wp(5),
@@ -914,11 +913,11 @@ const Slide = observer(
                             height: wp(0.5),
                             backgroundColor: store.isDarkMode ? '#fff' : '#000',
                             transform: [
-                              {translateX: -wp(1)},
-                              {translateY: wp(2)},
+                              { translateX: -wp(1) },
+                              { translateY: wp(2) },
                             ],
                             shadowColor: '#000',
-                            shadowOffset: {width: 0, height: 2},
+                            shadowOffset: { width: 0, height: 2 },
                             shadowOpacity: 0.5,
                             shadowRadius: 2,
                             elevation: 5,
@@ -1032,7 +1031,7 @@ const Slide = observer(
 const perspective = width;
 const angle = Math.atan(perspective / (width / 2));
 
-const Stories = observer(({demo, isFocused}) => {
+const Stories = observer(({ demo, isFocused }) => {
   const scrollX = React.useRef(new Animated.Value(0)).current;
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [isScrolling, setIsScrolling] = React.useState(0);
@@ -1058,13 +1057,13 @@ const Stories = observer(({demo, isFocused}) => {
         store.selectedSummaryData?.music_analysis?.music_details
           ?.primary_audio_url;
 
-      const {sound: audioSound} = await Audio.Sound.createAsync(
+      const { sound: audioSound } = await Audio.Sound.createAsync(
         demo
           ? musicFile
           : {
-              uri: musicFile,
-            },
-        {shouldPlay: true},
+            uri: musicFile,
+          },
+        { shouldPlay: true },
         /* status => {
           if (status.isLoaded) {
             console.log('Müzik durumu:', {
@@ -1139,9 +1138,9 @@ const Stories = observer(({demo, isFocused}) => {
           ).flatMap(participantId => {
             const participant =
               store.selectedSummaryData?.llm_report?.participant_analysis[
-                participantId
+              participantId
               ];
-            const {display_name_for_reference, ...objWithoutName} = participant;
+            const { display_name_for_reference, ...objWithoutName } = participant;
 
             const keys = Object.keys(objWithoutName || {}).sort((a, b) => {
               const valA = objWithoutName[a];
@@ -1509,7 +1508,7 @@ const Stories = observer(({demo, isFocused}) => {
         scrollEnabled={!store.isDrawerVisible && !store.isSnapShotModalVisible}
         showsHorizontalScrollIndicator={false}
         onScroll={Animated.event(
-          [{nativeEvent: {contentOffset: {x: scrollX}}}],
+          [{ nativeEvent: { contentOffset: { x: scrollX } } }],
           {
             useNativeDriver: true,
           },
@@ -1523,7 +1522,7 @@ const Stories = observer(({demo, isFocused}) => {
           );
           setActiveIndex(newIndex);
         }}
-        renderItem={({item, index}) => {
+        renderItem={({ item, index }) => {
           if (item.isVisible) {
             return null;
           }
@@ -1555,10 +1554,10 @@ const Stories = observer(({demo, isFocused}) => {
               style={{
                 opacity,
                 transform: [
-                  {perspective: width * 4},
-                  {translateX: translateX1},
-                  {rotateY},
-                  {translateX: translateX2},
+                  { perspective: width * 4 },
+                  { translateX: translateX1 },
+                  { rotateY },
+                  { translateX: translateX2 },
                 ],
               }}>
               <Slide

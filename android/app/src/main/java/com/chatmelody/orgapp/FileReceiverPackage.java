@@ -1,4 +1,4 @@
-package com.whatwrap.app;
+package com.chatmelody.orgapp;
 
 import com.facebook.react.ReactPackage;
 import com.facebook.react.bridge.NativeModule;
@@ -21,4 +21,4 @@ public class FileReceiverPackage implements ReactPackage {
         modules.add(new FileReceiver(reactContext));
         return modules;
     }
-} 
+}

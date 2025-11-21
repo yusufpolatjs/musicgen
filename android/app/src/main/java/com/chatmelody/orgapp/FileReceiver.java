@@ -1,4 +1,4 @@
-package com.whatwrap.app;
+package com.chatmelody.orgapp;
 
 import android.util.Log;
 import com.facebook.react.bridge.ReactApplicationContext;
@@ -36,7 +36,7 @@ public class FileReceiver extends ReactContextBaseJavaModule {
                     Log.w(TAG, "File path is null or empty");
                     return;
                 }
-                
+
                 params.putString("filePath", filePath);
                 instance.sendEvent("onFileShared", params);
                 Log.d(TAG, "File event emitted successfully with path: " + filePath);
@@ -44,7 +44,8 @@ public class FileReceiver extends ReactContextBaseJavaModule {
                 Log.e(TAG, "Error emitting file event", e);
             }
         } else {
-            Log.e(TAG, "FileReceiver instance is null or not initialized. Instance: " + instance + ", Initialized: " + (instance != null ? instance.isInitialized : false));
+            Log.e(TAG, "FileReceiver instance is null or not initialized. Instance: " + instance + ", Initialized: "
+                    + (instance != null ? instance.isInitialized : false));
         }
     }
 
@@ -52,8 +53,8 @@ public class FileReceiver extends ReactContextBaseJavaModule {
         try {
             if (reactContext != null && reactContext.hasCurrentActivity()) {
                 reactContext
-                    .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
-                    .emit(eventName, params);
+                        .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
+                        .emit(eventName, params);
                 Log.d(TAG, "Event sent: " + eventName + " with params: " + params.toString());
             } else {
                 Log.e(TAG, "React context is null or activity is not available");
@@ -62,4 +63,4 @@ public class FileReceiver extends ReactContextBaseJavaModule {
             Log.e(TAG, "Error sending event", e);
         }
     }
-} 
+}

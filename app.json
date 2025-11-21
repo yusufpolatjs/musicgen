@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "WhatWrap",
-    "slug": "WhatWrap",
+    "name": "ChatMelody",
+    "slug": "ChatMelody",
     "version": "1.2.2",
     "orientation": "portrait",
     "icon": "./logo.png",
-    "scheme": "whatwrap",
+    "scheme": "chatmelody",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "entryPoint": "./App.js",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.whatwrapped.app",
+      "bundleIdentifier": "com.chatmelody.orgapp",
       "googleServicesFile": "./GoogleService-Info.plist"
     },
     "experiments": {
@@ -86,7 +86,7 @@
       ]
     ],
     "android": {
-      "package": "com.whatwrap.app",
+      "package": "com.chatmelody.orgapp",
       "googleServicesFile": "./google-services.json",
       "manifest": {
         "meta-data": [

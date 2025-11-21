@@ -40,8 +40,8 @@ const RateModal = observer(props => {
 
   const options = {
     AppleAppID: appConfig.appId,
-    GooglePackageName: 'com.whatwrap.app',
-    AmazonPackageName: 'com.whatwrap.app',
+    GooglePackageName: 'com.ChatMelody.app',
+    AmazonPackageName: 'com.ChatMelody.app',
     preferredAndroidMarket: AndroidMarket.Google,
     preferInApp: true,
     openAppStoreIfInAppFails: true,
@@ -85,22 +85,15 @@ const RateModal = observer(props => {
             backgroundColor: '#1A1B2E',
           },
         ]}>
+        {/* Star Icon */}
         <Image
           style={{
-            width: wp(100),
-            height: hp(45),
-            position: 'absolute',
-            top: 0,
+            width: wp(20),
+            height: wp(20),
+            marginTop: hp(4),
+            marginBottom: hp(2),
           }}
-          resizeMode="cover"
-          source={images.premiumBg}
-        />
-        <Image
-          style={{
-            width: wp(30),
-            height: wp(12),
-          }}
-          source={images.logoText}
+          source={images.rate}
           resizeMode="contain"
         />
 

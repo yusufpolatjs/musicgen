@@ -1,5 +1,5 @@
 <resources>
-  <string name="app_name">WhatWrap</string>
+  <string name="app_name">ChatMelody</string>
   <string name="expo_system_ui_user_interface_style" translatable="false">automatic</string>
   <string name="facebook_app_id">1906932923428677</string>
   <string name="facebook_client_token">ca49c5296328aaa4a539f6a7847d837b</string>

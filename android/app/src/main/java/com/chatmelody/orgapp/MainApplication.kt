@@ -1,4 +1,4 @@
-package com.whatwrap.app
+package com.chatmelody.orgapp
 import com.facebook.react.common.assets.ReactFontManager
 
 import android.app.Application

@@ -1,5 +1,5 @@
-import {observer} from 'mobx-react-lite';
-import React, {useCallback, useEffect, useRef, useState, useMemo} from 'react';
+import { observer } from 'mobx-react-lite';
+import React, { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import {
   View,
   Text,
@@ -12,17 +12,17 @@ import {
   Platform,
   Pressable,
 } from 'react-native';
-import {hp, RFValue, width, wp} from '../../helpers/Responsive';
-import {FONTS, images} from '../../constants';
+import { hp, RFValue, width, wp } from '../../helpers/Responsive';
+import { FONTS, images } from '../../constants';
 import store from '../../store/store';
 import * as Animatable from 'react-native-animatable';
 import ViewShot from 'react-native-view-shot';
-import Share, {Social} from 'react-native-share';
+import Share, { Social } from 'react-native-share';
 import UTILITY from '../../helpers/Utility';
 import Clipboard from '@react-native-clipboard/clipboard';
 import Lang from '../../language';
 
-const SnapShotModal = observer(({focusedComponent}) => {
+const SnapShotModal = observer(({ focusedComponent }) => {
   const [loading, setLoading] = useState(false);
   const [selectedShareButton, setSelectedShareButton] = useState(null);
   const viewShotRef = React.useRef();
@@ -66,9 +66,9 @@ const SnapShotModal = observer(({focusedComponent}) => {
   const Header = () => {
     return (
       <View style={styles.header}>
-        <View style={{flex: 1, alignItems: 'flex-start'}} />
+        <View style={{ flex: 1, alignItems: 'flex-start' }} />
 
-        <View style={{flex: 1, alignItems: 'center'}}>
+        <View style={{ flex: 1, alignItems: 'center' }}>
           <Text
             style={{
               color: 'white',
@@ -129,7 +129,7 @@ const SnapShotModal = observer(({focusedComponent}) => {
           borderRadius: wp(5),
           overflow: 'hidden',
           shadowColor: store.theme?.colors?.text,
-          shadowOffset: {width: 0, height: 2},
+          shadowOffset: { width: 0, height: 2 },
           shadowOpacity: 0.25,
           shadowRadius: 3.84,
           borderWidth: 1,
@@ -142,7 +142,7 @@ const SnapShotModal = observer(({focusedComponent}) => {
             alignSelf: 'center',
             justifyContent: 'center',
             alignItems: 'center',
-            transform: [{scale: 0.5}],
+            transform: [{ scale: 0.5 }],
             backgroundColor: 'transparent',
           }}>
           <ViewShot
@@ -173,7 +173,7 @@ const SnapShotModal = observer(({focusedComponent}) => {
     return null;
   }
 
-  const captureAndShareScreenshot = async ({type, shareButton}) => {
+  const captureAndShareScreenshot = async ({ type, shareButton }) => {
     if (viewShotRef.current) {
       try {
         setLoading(true);
@@ -185,16 +185,16 @@ const SnapShotModal = observer(({focusedComponent}) => {
         const shareOptions =
           Platform.OS === 'ios'
             ? {
-                title: 'WhatWrap',
-                message: Lang.Share_Text_11,
-                url: uri,
-                type: 'image/png',
-              }
+              title: 'ChatMelody',
+              message: Lang.Share_Text_11,
+              url: uri,
+              type: 'image/png',
+            }
             : {
-                title: 'WhatWrap',
-                url: uri,
-                type: 'image/png',
-              };
+              title: 'ChatMelody',
+              url: uri,
+              type: 'image/png',
+            };
 
         switch (type) {
           case 'instagram':
@@ -212,7 +212,7 @@ const SnapShotModal = observer(({focusedComponent}) => {
                 console.log('instagram yok');
               }
             } else {
-              const {isInstalled} = await Share.isPackageInstalled(
+              const { isInstalled } = await Share.isPackageInstalled(
                 'com.instagram.android',
               );
               if (!isInstalled) {
@@ -225,7 +225,7 @@ const SnapShotModal = observer(({focusedComponent}) => {
                 type: 'image/png',
                 backgroundBottomColor: 'transparent',
                 backgroundTopColor: 'transparent',
-                appId: 'com.whatwrap.app',
+                appId: 'com.ChatMelody.app',
               });
             }
             break;
@@ -259,7 +259,7 @@ const SnapShotModal = observer(({focusedComponent}) => {
                 backgroundImage: uri,
                 backgroundBottomColor: 'transparent',
                 backgroundTopColor: 'transparent',
-                appId: 'com.whatwrap.app',
+                appId: 'com.ChatMelody.app',
               });
             } break; */
 
@@ -307,7 +307,7 @@ const SnapShotModal = observer(({focusedComponent}) => {
           opacity: fadeAnim,
         },
       ]}>
-      <Pressable style={{flex: 1}} onPress={close} />
+      <Pressable style={{ flex: 1 }} onPress={close} />
 
       <Animatable.View
         animation={visible ? 'fadeInUp' : 'fadeOutDown'}
@@ -332,7 +332,7 @@ const SnapShotModal = observer(({focusedComponent}) => {
           style={[
             Platform.OS === 'ios' && {
               shadowColor: store.theme?.colors?.text,
-              shadowOffset: {width: 0, height: hp(0.5)},
+              shadowOffset: { width: 0, height: hp(0.5) },
               shadowOpacity: 0.25,
               shadowRadius: 5,
               elevation: 10,
@@ -361,7 +361,7 @@ const SnapShotModal = observer(({focusedComponent}) => {
               index: 3,
               text: 'Share_Text_08',
             },
-          ].map(({type, icon, index, text}) => (
+          ].map(({ type, icon, index, text }) => (
             <View
               key={'shareButton' + index}
               style={{
@@ -372,7 +372,7 @@ const SnapShotModal = observer(({focusedComponent}) => {
               <TouchableOpacity
                 key={type}
                 onPress={() =>
-                  captureAndShareScreenshot({type, shareButton: index})
+                  captureAndShareScreenshot({ type, shareButton: index })
                 }
                 style={[
                   styles.buttonContainer,

@@ -155,23 +155,22 @@ const LanguageModal = observer(props => {
             style={{ width: wp(3.5), height: wp(3.5) }}
           />
         </TouchableOpacity>
-        <Animatable.Image
-          animation="fadeIn"
-          duration={1000}
+        {/* Language Icon */}
+        <Image
           style={{
-            width: wp(100),
-            height: hp(15),
-            position: 'absolute',
-            top: 0,
+            width: wp(20),
+            height: wp(20),
+            marginTop: hp(6),
+            marginBottom: hp(2),
           }}
-          resizeMode="cover"
-          source={images.premiumBg}
+          source={images.lang}
+          resizeMode="contain"
         />
 
         <Text
           style={[
             styles.header,
-            { color: '#FFFFFF', marginTop: hp(6) },
+            { color: '#FFFFFF' },
           ]}>
           {Lang.Language_Text_01}
         </Text>

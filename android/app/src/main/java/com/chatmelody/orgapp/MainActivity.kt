@@ -1,4 +1,4 @@
-package com.whatwrap.app
+package com.chatmelody.orgapp
 
 import android.content.Intent
 import android.os.Bundle

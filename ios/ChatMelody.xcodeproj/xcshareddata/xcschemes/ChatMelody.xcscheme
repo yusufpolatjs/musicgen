@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "WhatWrap.app"
-               BlueprintName = "WhatWrap"
-               ReferencedContainer = "container:WhatWrap.xcodeproj">
+               BuildableName = "ChatMelody.app"
+               BlueprintName = "ChatMelody"
+               ReferencedContainer = "container:ChatMelody.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "WhatWrapTests.xctest"
-               BlueprintName = "WhatWrapTests"
-               ReferencedContainer = "container:WhatWrap.xcodeproj">
+               BuildableName = "ChatMelodyTests.xctest"
+               BlueprintName = "ChatMelodyTests"
+               ReferencedContainer = "container:ChatMelody.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "WhatWrap.app"
-            BlueprintName = "WhatWrap"
-            ReferencedContainer = "container:WhatWrap.xcodeproj">
+            BuildableName = "ChatMelody.app"
+            BlueprintName = "ChatMelody"
+            ReferencedContainer = "container:ChatMelody.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "WhatWrap.app"
-            BlueprintName = "WhatWrap"
-            ReferencedContainer = "container:WhatWrap.xcodeproj">
+            BuildableName = "ChatMelody.app"
+            BlueprintName = "ChatMelody"
+            ReferencedContainer = "container:ChatMelody.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -36,7 +36,6 @@
   "onboarding_favorite_11": "9872",
   "onboarding_favorite_12": "Lisa",
   "onboarding_favorite_13": "Jack",
-
   "//": "⭐⭐ ANALYZE-PAGE",
   "analyze_page_title": "Analyzing",
   "analyze_01": "Uploading file",
@@ -45,7 +44,6 @@
   "analyze_04": "Creating report",
   "analyze_05": "Finalizing",
   "analyze_06": "Analyzing song",
-
   "//": "⭐⭐ CONVERSATION-MODAL",
   "conversation_modal_title": "What Would You Like to Learn About Your Chat?",
   "conversation_modal_button": "Generate Summary",
@@ -59,11 +57,9 @@
   "conversation_modal_card_3_description": "Analyze your family ties and communication patterns.",
   "conversation_modal_card_4_description": "Evaluate your work relationships and professional communication.",
   "conversation_modal_card_5_description": "Analyze your group dynamics and interactions.",
-
   "//": "⭐⭐ SELECT-PARTICIPANT-MODAL",
   "select_participant_modal_title": "Which of These Users Is You?",
   "select_participant_modal_button": "Analyze",
-
   "//": "⭐⭐ MAIN-PAGE",
   "main_page_title": "Generate Chat Summary for WhatsApp",
   "main_page_button": "Generate Summary",
@@ -75,10 +71,8 @@
   "main_history_text": "Create your first summary and discover dozens of insights about your chat!",
   "main_history_title": "No Summary Created Yet!",
   "main_seeAll": "See More",
-
   "//": "⭐⭐ HISTORY-PAGE",
   "history_page_title": "My Analyses",
-
   "//": "⭐⭐ TYPES",
   "friendship": "Friendship",
   "romantic": "Romantic Relationship",
@@ -89,7 +83,6 @@
   "total_message": "Total Messages",
   "first_message": "First Message",
   "unknown": "Unknown",
-
   "//": "⭐⭐ TIMES",
   "morning": "Morning",
   "afternoon": "Afternoon",
@@ -105,7 +98,6 @@
   "minute_full_upper": "Minute",
   "second_full_upper": "Second",
   "hour_full_upper": "Hour",
-
   "//": "⭐⭐ MEDIA",
   "media_page_text_1": "Photo",
   "media_page_text_2": "Video",
@@ -114,7 +106,6 @@
   "media_page_text_5": "Sticker",
   "media_page_text_6": "Other",
   "media_page_text_7": "Media sent",
-
   "//": "⭐⭐ DETAIL-PAGE",
   "detail_page_01": "TOTAL MESSAGES",
   "detail_page_02": "FIRST MESSAGE DATE",
@@ -147,7 +138,6 @@
   "detail_page_29": "Create Song Special to Your Chat",
   "detail_page_30": "Transform your chat's unique story into song! Using AI technology, we analyze your chat's emotional tone, conversation rhythm, and special moments to create a unique song piece for you.",
   "detail_page_31": "Create Song",
-
   "//": "⭐⭐ GUIDE-PAGE",
   "guide_page_title": "Where Do You Want to Upload Your Chat Data From?",
   "guide_page_button": "Upload from WhatsApp",
@@ -160,18 +150,16 @@
   "guide_page_swiper_description_1": "In WhatsApp, open the chat you want to summarize.",
   "guide_page_swiper_description_2": "Scroll to the bottom and tap 'Export Chat'.",
   "guide_page_swiper_description_3": "Choose 'Include Media' if you want.",
-  "guide_page_swiper_description_4": "In the popup, select the 'WhatWrap' app.",
-  "guide_page_swiper_description_5": "If you don't see 'WhatWrap' in the list, swipe right and tap 'More', then select the app.",
+  "guide_page_swiper_description_4": "In the popup, select the 'ChatMelody' app.",
+  "guide_page_swiper_description_5": "If you don't see 'ChatMelody' in the list, swipe right and tap 'More', then select the app.",
   "guide_wp_error": "WhatsApp Not Found",
   "guide_wp_error_description": "WhatsApp is not installed. Please install WhatsApp or use WhatsApp Web.",
   "guide_wp_error_description_2": "Open WhatsApp Web",
   "guide_wp_error_description_3": "Cancel",
   "guide_wp_error_description_4": "Error",
   "guide_wp_error_description_5": "An error occurred while opening WhatsApp.",
-
   "//": "⭐⭐ EDIT-PARTICIPANT-PAGE",
   "me": "Me",
-
   "//": "⭐⭐ PREMIUM-PAGE",
   "Premium_Text_1": "Unlock All Features",
   "Premium_Text_2": "Discover dozens of insights about your chat",
@@ -194,7 +182,6 @@
   "Premium_Text_16": "Try for Free 🔐",
   "Premium_Text_17": "Continue",
   "Premium_Text_18": "Continue with Discount 🔐",
-
   "//": "⭐⭐ SHARE-MODAL",
   "Share_Text_01": "Share as Story",
   "Share_Text_02": "Share Instantly",
@@ -206,20 +193,17 @@
   "Share_Text_08": "Other",
   "Share_Text_09": "Instagram",
   "Share_Text_10": "WhatsApp",
-  "Share_Text_11": "WhatWrap with WhatsApp chat analysis",
+  "Share_Text_11": "ChatMelody with WhatsApp chat analysis",
   "Share_Text_12": "Listen to this great Song! 🎵",
   "Share_Text_13": "Song Sharing",
-
   "//": "⭐⭐ SUMMARY-INTRO-PAGE",
   "summary_intro_page_title": "Your Chat Summary is Ready",
-
   "//": "⭐⭐ STORY-BEGINNING-TIME-PAGE",
   "story_beginning_time_page_title": "The Beginning of the Story",
   "story_beginning_time_page_description": "First Message $count",
   "story_beginning_time_page_description_2": "Which means exactly:",
   "story_beginning_time_page_description_3": "to be precise.",
   "story_beginning_time_page_description_4": "Start of the chat",
-
   "//": "⭐⭐ TOTAL-MESSAGE-PAGE",
   "total_message_page_title": "Total Message Count",
   "total_message_page_description": "That’s $count messages in a day and \non average\n $count2 hours of chatting",
@@ -227,20 +211,16 @@
   "total_message_page_description_colored_2": "$count2 hours of chatting",
   "total_message_page_description_colored_3": "Messages",
   "total_message_page_description_colored_4": "hours of chatting",
-
   "//": "⭐⭐ STORY-BEGINNING-PAGE",
   "story_beginning_page_title": "Beginning of the Story",
   "story_beginning_page_description": "First Message",
-
   "//": "⭐⭐ MOST-ACTIVE-PERSON-PAGE",
   "most_active_person_page_title": "Top Message Sender",
   "most_active_person_page_description": "Messages",
   "most_active_person_page_description_2": "$name sent $count times more messages.",
-
   "//": "⭐⭐ MOST-ACTIVE-DAY-PAGE",
   "most_active_day_page_title": "Your Busiest Day",
   "most_active_day_page_description": "You sent each other $count messages on $date. That’s an average of $count2 hours of chatting.",
-
   "//": "⭐⭐ MOST-ACTIVE-STREAK-PAGE",
   "most_active_streak_page_title1": "Longest Streak",
   "most_active_streak_page_title2": "Current Streak",
@@ -248,14 +228,12 @@
   "most_active_streak_page_description1": "You chatted every day for $count days between $date and $date2.",
   "most_active_streak_page_description2": "You've been chatting non-stop for $count days.",
   "most_active_streak_page_description3": "Longest Message Streak",
-
   "//": "⭐⭐ DAY-PERIODS-PAGE",
   "day_periods_page_title": "Activity by Time of Day",
   "day_night_title": "Night (00:00–05:59)",
   "day_morning_title": "Morning (06:00–11:59)",
   "day_afternoon_title": "Afternoon (12:00–17:59)",
   "day_evening_title": "Evening (18:00–23:59)",
-
   "//": "⭐⭐ FAVORITE-TIME-PAGE",
   "favorite_time_page_title": "Your Favorite\nTime to Chat",
   "favorite_time_page_description": "Late night chats are the best way to unwind. Maybe your most sincere moments happen during these hours.",
@@ -263,63 +241,50 @@
   "favorite_time_page_description_3": "Morning chats are a great way to start the day. Maybe you're making plans during these hours.",
   "favorite_time_page_description_4": "Afternoons are the most productive part of the day. Maybe you’re most active then.",
   "favorite_time_page_title1": "Your Favorite Time to Chat",
-
   "//": "⭐⭐ MOST-USED-WORDS-PAGE",
   "most_used_words_page_title": "Most Used Words",
   "most_used_words_page_description": "$count times",
   "most_used_words_page_description_2": "times",
-
   "//": "⭐⭐ MOST-USED-WORDS-PERSON-PAGE",
   "most_used_words_person_page_title": "Favorite Words by User",
   "most_used_words_person_page_description": "$name $count times",
-
   "//": "⭐⭐ CONVERSATION-INITIATORS-PAGE",
   "conversation_initiators_page_title": "Conversation Starters",
   "conversation_initiators_page_description": "Started the conversation $count times",
   "conversation_initiators_page_description_2": "Top Conversation Starter",
- 
   "//": "⭐⭐ COMMON-PHRASES-PAGE",
   "common_phrases_page_title": "Most Frequently Used Phrases",
   "common_phrases_page_description": "$count times",
- 
   "//": "⭐⭐ AVERAGE-RESPONSE-TIME-PAGE",
   "average_response_time_page_title": "Average Response Times",
   "average_response_time_page_description": "Fastest Response: $time",
   "average_response_time_page_description_2": "Slowest Response: $time",
- 
   "//": "⭐⭐ QUESTION-ANALYSIS-PAGE",
   "question_analysis_page_title": "Most Questions Asked",
   "question_analysis_page_description": "$count questions",
   "question_analysis_page_description_2": "Average response time: $time minutes",
- 
   "//": "⭐⭐ LONGEST-SILENCE-PAGE",
   "longest_silence_page_title": "Longest Silence",
   "longest_silence_page_description": "No data available",
- 
   "//": "⭐⭐ MOST-USED-EMOJIS-PAGE",
   "most_used_emojis_page_title": "Most Used Emojis",
   "most_used_emojis_page_description": "A total of $count emojis were used",
   "most_used_emojis_page_description_2": "$count times",
- 
   "//": "⭐⭐ MOST-USED-EMOJIS-PERSON-PAGE",
   "most_used_emojis_person_page_title": "Most Used Emojis by User",
   "most_used_emojis_person_page_description": "$count times",
   "most_used_emojis_person_page_description_2": "User Has Not Used Any Emojis",
- 
   "//": "⭐⭐ LONGEST-MESSAGE-PAGE",
   "longest_message_page_title": "Longest Message",
   "longest_message_page_description": "Message",
   "longest_message_page_description_2": "The longest message was sent by $name on $date. It contains $count characters.",
- 
   "//": "⭐⭐ EMOTIONAL-EXPRESSIONS-PAGE",
   "emotional_expressions_page_title": "Most Used Emotional Expressions",
   "emotional_expressions_page_description": "$count times",
   "emotional_expressions_page_no_data": "No Emotional Expressions Used Yet",
- 
   "//": "⭐⭐ HOURLY-ACTIVITY-PAGE",
   "hourly_activity_page_title": "Activity by Hour of the Day",
   "hourly_activity_page_description": "Total $count messages",
-  
   "//": "⭐⭐ SILENCE-PAGE",
   "silence_page_title": "Silence Periods Analysis",
   "silence_page_description": "Common Triggers",
@@ -330,13 +295,11 @@
   "silence_page_description_6": "Silence Breaker",
   "silence_page_description_7": "Observed Patterns",
   "silence_page_description_8": "Resolution Patterns",
- 
   "//": "⭐⭐ FAVORITE-TIME-PAGE",
   "favorite_time_page_title_1": "Late night chats are the best time to unwind. Maybe your most heartfelt moments happen during these hours.",
   "favorite_time_page_title_2": "Evening hours are ideal to relax and de-stress. Maybe your most enjoyable chats happen then.",
   "favorite_time_page_title_3": "Morning hours are great for starting the day with energy. Maybe you make your plans during this time.",
   "favorite_time_page_title_4": "Afternoons are the most productive part of the day. Maybe you're most active during these hours.",
- 
   "//": "⭐⭐ SETTINGS-PAGE",
   "settings_page_title": "Settings",
   "terms_of_use": "Terms of Use",
@@ -349,7 +312,7 @@
   "delete_account_cancel": "Cancel",
   "notifications": "Notifications",
   "language": "Language",
-  "already_rated": "You’ve already rated WhatWrap",
+  "already_rated": "You’ve already rated ChatMelody",
   "already_rated_description": "Thank you for your feedback!",
   "already_rated_button": "OK",
   "notifications_description": "Enable notifications!",
@@ -359,18 +322,15 @@
   "light_mode": "Light Mode",
   "mode_description_1": "Theme",
   "support": "Support",
- 
   "//": "⭐⭐ RATE-MODAL",
   "Rate_Text_01": "View Your Chat Summary!",
-  "Rate_Text_02": "Your feedback is important to us. Please rate us on Google Play to help improve WhatWrap!",
+  "Rate_Text_02": "Your feedback is important to us. Please rate us on Google Play to help improve ChatMelody!",
   "Rate_Text_03": "Unlock 🔐",
   "Rate_Text_04": "Maybe Later",
-  "Rate_Text_05": "Your feedback is important to us. Please rate us on the App Store to help improve WhatWrap!",
- 
+  "Rate_Text_05": "Your feedback is important to us. Please rate us on the App Store to help improve ChatMelody!",
   "//": "⭐⭐ LANGUAGE-MODAL",
   "Language_Text_01": "App Language",
   "Language_Text_02": "Change Language",
-  
   "//": "⭐⭐ PREMIUM-MODAL",
   "Premium_Modal_Text_01": "Limited Time Offer",
   "Premium_Modal_Text_02": "Discount",
@@ -384,39 +344,32 @@
   "Premium_Modal_Text_10": "👀️ Favorite words",
   "Premium_Modal_Text_11": "🙌️ Conversation Starter",
   "Premium_Modal_Text_12": "⏰️ Favorite Chat Time",
-  
   "//": "⭐⭐ EDIT-SUMMARY-MODAL",
   "edit_summary_modal_title": "Summary Options",
   "edit_summary_modal_button": "Edit",
   "edit_summary_modal_delete": "Delete",
-  
   "//": "⭐⭐ AUTO-SCROLLING-FLAT-LIST",
   "AutoScrollingFlatList_01": "💪 Who Puts in More Effort in the Relationship",
   "AutoScrollingFlatList_02": "💬 Who Sends More Messages",
   "AutoScrollingFlatList_03": "❤️ Who Shows More Love",
   "AutoScrollingFlatList_04": "😂 Who Makes You Laugh More",
   "AutoScrollingFlatList_05": "🎉 Who Surprises You More",
-  
   "//": "⭐⭐ SUCCESS",
   "Success_001": "Success",
   "Success_002": "Story downloaded successfully",
- 
   "//": "⭐⭐ ERROR",
   "error": "Error",
   "error_message": "An error occurred. Please try again later.",
   "error_message_2": "Your chat must include at least 2 participants.",
   "error_message_3": "The uploaded file is not a valid WhatsApp chat history. Please upload a valid file from WhatsApp or export a new chat to try again.",
- 
   "//": "⭐⭐ LOCK-SCREEN-LAYOUT",
   "lock_screen_layout_button": "Unlock All 🔐",
   "lock_screen_layout_title": "See the Rest of Your Summary",
   "lock_screen_layout_description": "Unlock now to discover dozens of insights about your chat",
- 
   "//": "⭐⭐ STORIES-TITLE-PAGE",
   "stories_title_page_title_1": "Basic Stats",
   "stories_title_page_title_2": "In-Depth Analysis",
   "stories_title_page_title_3": "User Analysis",
- 
   "//": "⭐⭐ LLM-TITLE-LAYOUT-PAGE",
   "participant_analysis": "Participant Analysis",
   "communication_patterns": "Communication Patterns",
@@ -428,10 +381,8 @@
   "silence_periods": "Silence Periods",
   "relationship_analysis": "Relationship Analysis",
   "long_term_outlook": "Long-Term Outlook",
- 
   "//": "⭐⭐ LLM-PARTICIPANT-LAYOUT-PAGE",
   "llm_participant_layout_page_title": "Participant Analysis",
- 
   "//": "⭐⭐ LLM-PARTICIPANT-LAYOUT-PAGE",
   "observed_work_role": "Observed Work Role",
   "observed_work_role_description": "The roles and responsibilities the person assumes in a work setting",
@@ -443,7 +394,6 @@
   "strengths_in_work_context_description": "Areas in which the person excels professionally",
   "weaknesses_in_work_context": "Weaknesses in Work Context",
   "weaknesses_in_work_context_description": "Areas where the person needs improvement in a work environment",
-
   "//": "⭐⭐ COMMUNICATION-PATTERNS",
   "use_of_jargon": "Use of Jargon",
   "use_of_jargon_description": "Indicates how the person uses professional terminology",
@@ -453,7 +403,6 @@
   "clarity_conciseness_description": "Measures how clear and concise the messages are",
   "meeting_scheduling_logistics": "Meeting Scheduling & Logistics",
   "meeting_scheduling_logistics_description": "Approach to planning and organizing meetings",
- 
   "//": "⭐⭐ SILENCE-PERIODS-ANALYSIS",
   "context_of_silences": "Context of Silences",
   "context_of_silences_description": "Shows under what conditions silent periods occur",
@@ -461,7 +410,6 @@
   "frequency_work_related_description": "Indicates how often silences happen around work topics",
   "impact_on_tasks_deadlines": "Impact on Tasks & Deadlines",
   "impact_on_tasks_deadlines_description": "Assesses how silences affect work responsibilities and timelines",
- 
   "//": "⭐⭐ WORK-COLLABORATION-ANALYSIS",
   "key_strengths": "Key Strengths",
   "key_strengths_description": "Notable strengths and abilities within your chat",
@@ -487,7 +435,6 @@
   "overall_collaboration_score_description": "A numerical evaluation of the collaboration quality",
   "information_sharing_patterns": "Information Sharing Patterns",
   "information_sharing_patterns_description": "How information is shared among participants",
- 
   "//": "⭐⭐ COMMUNICATION-PATTERNS-EXTENDED",
   "emotional_tone": "Emotional Tone",
   "emotional_tone_description": "Reflects the emotional atmosphere of the chat",
@@ -499,7 +446,6 @@
   "humor_inside_jokes_description": "The use of humor and shared jokes in the conversation",
   "initiation_maintenance": "Initiation & Maintenance",
   "initiation_maintenance_description": "Who initiates and maintains the flow of conversation",
- 
   "//": "⭐⭐ SILENCE-PERIODS-ANALYSIS-EXTENDED",
   "frequency": "Frequency",
   "frequency_description": "How often silence periods occur",
@@ -507,7 +453,6 @@
   "common_triggers_context_description": "Situations in which silence periods typically happen",
   "impact_on_friendship_tone": "Impact on Friendship Tone",
   "impact_on_friendship_tone_description": "How silent periods influence the tone of the friendship",
- 
   "//": "⭐⭐ FRIENDSHIP-ANALYSIS",
   "character_traits": "Character Traits",
   "character_traits_description": "Highlights the person's character traits in the relationship",
@@ -539,7 +484,6 @@
   "trust_indicators_assessment_description": "Level of trust in the friendship",
   "respect_indicators_assessment": "Respect Indicators Assessment",
   "respect_indicators_assessment_description": "Level of mutual respect within the friendship",
- 
   "//": "⭐⭐ FAMILY-ANALYSIS",
   "topic_focus": "Topic Focus",
   "topic_focus_description": "Main subjects discussed in family conversations",
@@ -589,7 +533,6 @@
   "handling_family_expectations_description": "How the person deals with family expectations",
   "communication_style_in_family": "Communication Style in Family",
   "communication_style_in_family_description": "The person’s communication approach within the family",
- 
   "//": "⭐⭐ ROMANTIC-ANALYSIS",
   "main_topics": "Main Topics",
   "main_topics_description": "Main discussion topics in the romantic relationship",
@@ -633,7 +576,6 @@
   "compatibility_factors_description": "Factors that contribute to relationship compatibility",
   "relationship_potential": "Relationship Potential",
   "relationship_potential_description": "The future potential of the relationship",
- 
   "//": "⭐⭐ RELATIONSHIP-ANALYSIS",
   "roles": "Roles",
   "roles_description": "The roles each person takes on in the relationship",
@@ -647,7 +589,6 @@
   "development_stages_description": "Stages the relationship has gone through",
   "overall_relationship_score": "Overall Relationship Score",
   "overall_relationship_score_description": "Numerical evaluation of relationship quality",
-  
   "//": "⭐⭐ SILENCE-ANALYSIS",
   "overall_impact": "Overall Impact",
   "overall_impact_description": "General impact of silence periods on the relationship",
@@ -659,44 +600,37 @@
   "observed_patterns_description": "Patterns observed during silence periods",
   "resolution_patterns": "Resolution Patterns",
   "resolution_patterns_description": "How silence periods are resolved",
-
   "//": "⭐⭐ RESTORE-MODAL",
   "Restore_Text_01": "Your purchase has been successfully restored",
   "Restore_Text_02": "Your purchase could not be restored",
   "Restore_Text_03": "You are already a premium user",
   "Restore_Text_04": "Got it",
-
   "//": "⭐⭐ GUIDE-PAGE",
   "select_file_title": "Invalid File Type",
   "select_file_button": "Please select only ZIP files.",
   "select_file_button_2": "OK",
-
   "//": "⭐⭐ PLAYER-PAGE",
   "Player_Text_01": "Share",
   "Player_Text_02": "Download",
   "Player_Text_03": "Music Player",
-
   "//": "⭐⭐ EMPTY-LAYOUT",
   "Empty_Layout_Text_01": "Detailed Analysis Not Ready",
   "Empty_Layout_Text_02": "Analysis process has not been completed yet.",
   "Empty_Layout_Text_03": "Please wait a bit longer.",
-
-  "//":"⭐⭐ ERROR-MODAL",
+  "//": "⭐⭐ ERROR-MODAL",
   "Error_Text_01": "Download Error",
   "Error_Text_02": "Song Sharing Error",
   "Error_Text_03": "Download Error",
   "Error_Text_04": "Download Error",
   "Error_Text_05": "Download Error",
   "Error_Text_06": "Download Error",
-
-  "//":"⭐⭐ SUCCESS-MODAL",
+  "//": "⭐⭐ SUCCESS-MODAL",
   "Success_Text_01": "Download Started",
   "Success_Text_02": "Song has been successfully downloaded to your files!",
   "Success_Text_03": "Song has been successfully shared!",
   "Success_Text_04": "Download Successful",
   "Success_Text_05": "Download Successful",
   "Success_Text_06": "Download Successful",
-
   "//": "⭐⭐ CUSTOM-MODAL",
   "Custom_Modal_Text_01": "Song Lyrics Not Ready",
   "Custom_Modal_Text_02": "Song lyrics for this conversation have not been created yet. Please try again later.",
@@ -704,7 +638,6 @@
   "Custom_Modal_Text_04": "Song has not been created yet. This process may take a while. You will be notified when it's ready.",
   "Custom_Modal_Text_05": "Song analysis completed successfully",
   "Custom_Modal_Text_06": "Song analysis completed successfully",
-
   "//": "⭐⭐ CREATE-MUSIC-MODAL",
   "Create_Music_Modal_Text_01": "Song",
   "Create_Music_Modal_Text_02": "Select Song Lyrics",
@@ -719,13 +652,9 @@
   "Create_Music_Modal_Text_11": "Got it",
   "Create_Music_Modal_Text_12": "Your song is being created with the selected lyrics and style. You will be notified when it's ready.",
   "Create_Music_Modal_Text_13": "Song Could Not Be Created!",
-
   "//": "⭐⭐ SUCCESS",
   "Flash_001": "Detailed Analysis Completed",
   "Flash_002": "Detailed analysis has been successfully completed. You can view your analysis.",
   "Flash_003": "Song Created",
   "Flash_004": "The song for your chat has been successfully created. You can listen now."
-
-
-
 }
