@@ -26,6 +26,7 @@ import Lang from '../../language';
 import ENDPOINTS from '../../services/appEndpoints';
 import appConfig from '../../config/appConfig';
 import HandleRequest from '../../services/requestHandlers';
+import UploadSourceModal from '../../components/Modal/UploadSourceModal';
 
 const { width } = Dimensions.get('window');
 
@@ -99,6 +100,29 @@ const Create = observer(
       } catch (error) {
         UTILITY.ToastMessage(Lang.guide_wp_error_description_5, true, 'error');
       }
+    };
+
+    // Handle upload button press - check counters BEFORE opening modal
+    const handleUploadPress = () => {
+      // Check local counters BEFORE modal
+      if (!store.isPremium) {
+        // Free user - check countFree
+        if (store.countFree <= 0) {
+          console.log('❌ Free hakkı bitti, Premium\'a yönlendiriliyor');
+          navigate('Premium');
+          return;
+        }
+      } else {
+        // Premium user - check countPremium
+        if (store.countPremium <= 0) {
+          console.log('❌ Premium aylık limit doldu');
+          store.update('LimitExpiredModal', true);
+          return;
+        }
+      }
+
+      // If checks pass, open modal
+      store.update('UploadSourceModal', true);
     };
 
     // Dosya seç (fallback)
@@ -313,13 +337,13 @@ const Create = observer(
         console.log('  - Tempo:', requestBody.tempo);
         console.log('📦 Full Request Body:', JSON.stringify(requestBody, null, 2));
 
-        const response = await ENDPOINTS.createDirectMusic(requestBody);
+        // Use HandleRequest instead of ENDPOINTS directly
+        const result = await HandleRequest.createDirectMusic(requestBody);
 
-        console.log('📥 Response Status:', response?.status);
-        console.log('📥 Response Data:', JSON.stringify(response?.data, null, 2));
+        console.log('📥 Result:', JSON.stringify(result, null, 2));
 
-        if (response?.status === 200 && response?.data?.success) {
-          const { music_id, status } = response.data.data;
+        if (result.success) {
+          const { music_id, status } = result.data;
 
           console.log('✅ Music creation started:', { music_id, status });
 
@@ -337,8 +361,19 @@ const Create = observer(
           setSelectedDuration('1-1.30 min');
           setSelectedTempo('medium');
         } else {
-          console.error('❌ Music creation failed:', response);
-          UTILITY.ToastMessage(response?.data?.error || Lang.Create_Error_Music_Failed, true, 'error');
+          // Handle errors
+          console.error('❌ Music creation failed:', result);
+
+          if (result.error === 'premium_required') {
+            // Navigate directly to Premium screen
+            navigate('Premium');
+          } else if (result.error === 'limit_expired') {
+            // LimitExpiredModal opened automatically by HandleRequest
+            // No action needed here
+          } else {
+            // Show toast for generic errors
+            UTILITY.ToastMessage(result.message || Lang.Create_Error_Music_Failed, true, 'error');
+          }
         }
       } catch (error) {
         console.error('❌ Create music error:', error);
@@ -648,7 +683,7 @@ const Create = observer(
                 style={styles.whatsappButton}
                 onPress={() => {
                   UTILITY.Vibrate('soft');
-                  openWhatsApp();
+                  handleUploadPress();
                 }}>
                 <Text style={styles.whatsappButtonText}>{Lang.Create_WhatsApp_Button}</Text>
               </TouchableOpacity>
@@ -715,6 +750,12 @@ const Create = observer(
             </TouchableOpacity>
           </View>
         )}
+
+        {/* Upload Source Modal */}
+        <UploadSourceModal
+          onWhatsAppPress={() => openWhatsApp()}
+          onFilePress={() => pickDocument()}
+        />
       </View>
     );
   },

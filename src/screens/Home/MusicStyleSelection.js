@@ -83,6 +83,23 @@ const MusicStyleSelection = observer(
       try {
         UTILITY.Vibrate('soft');
 
+        // Check local counters BEFORE calling API
+        if (!store.isPremium) {
+          // Free user - check countFree
+          if (store.countFree <= 0) {
+            console.log('❌ Free hakkı bitti, Premium\'a yönlendiriliyor');
+            navigate('Premium');
+            return;
+          }
+        } else {
+          // Premium user - check countPremium
+          if (store.countPremium <= 0) {
+            console.log('❌ Premium aylık limit doldu');
+            store.update('LimitExpiredModal', true);
+            return;
+          }
+        }
+
         // Seçilen versiyonun style'ını al
         const selectedVersionData = musicVersions.find(v => v.id === selectedVersion);
         const versionStyle = selectedVersionData?.style || 'pop';
@@ -101,18 +118,34 @@ const MusicStyleSelection = observer(
 
         if (burnResponse && burnResponse.success) {
           console.log('✅ Burn başarılı, MusicGenerating\'e yönlendiriliyor...');
+
+          // Decrement appropriate counter
+          if (!store.isPremium) {
+            store.update('countFree', store.countFree - 1);
+            console.log('📉 countFree decremented:', store.countFree);
+          } else {
+            store.update('countPremium', store.countPremium - 1);
+            console.log('📉 countPremium decremented:', store.countPremium);
+          }
+
           navigate('MusicGenerating', {
             analysisId,
             versionId: selectedVersion,
             style: versionStyle,
           });
+        } else if (burnResponse && burnResponse.error === 'premium_required') {
+          console.log('❌ Premium gerekli!');
+          navigate('Premium');
+        } else if (burnResponse && burnResponse.error === 'limit_expired') {
+          console.log('❌ Aylık limit doldu!');
+          // LimitExpiredModal automatically opened by HandleRequest
         } else {
           console.log('❌ Burn başarısız!');
-          UTILITY.ShowError(Lang.MusicStyleSelection_Error_Generate);
+          UTILITY.ToastMessage(Lang.MusicStyleSelection_Error_Generate, '', true);
         }
       } catch (error) {
         console.error('❌ handleGenerate error:', error);
-        UTILITY.ShowError(Lang.MusicStyleSelection_Error_Generic);
+        UTILITY.ToastMessage(Lang.MusicStyleSelection_Error_Generic, '', true);
       }
     };
 

@@ -110,12 +110,20 @@ const AddMusicToCollectionModal = observer(() => {
             transparent={true}
             visible={store.AddMusicToCollectionModal}
             onRequestClose={() => store.update('AddMusicToCollectionModal', false)}>
-            <View style={styles.container}>
-                <View style={styles.content}>
+            <TouchableOpacity
+                style={styles.container}
+                activeOpacity={1}
+                onPress={() => store.update('AddMusicToCollectionModal', false)}
+            >
+                <TouchableOpacity
+                    activeOpacity={1}
+                    onPress={() => { }}
+                    style={styles.content}
+                >
                     <View style={styles.header}>
                         <Text style={styles.title}>{Lang.AddMusicModal_Title}</Text>
                         <TouchableOpacity onPress={() => store.update('AddMusicToCollectionModal', false)}>
-                            <Image source={images.close} style={styles.closeIcon} />
+                            <Image source={images.closeIcon} style={styles.closeIcon} />
                         </TouchableOpacity>
                     </View>
 
@@ -132,8 +140,8 @@ const AddMusicToCollectionModal = observer(() => {
                             )}
                         />
                     )}
-                </View>
-            </View>
+                </TouchableOpacity>
+            </TouchableOpacity>
         </Modal>
     );
 });
@@ -163,9 +171,9 @@ const styles = StyleSheet.create({
         fontFamily: FONTS.bold,
     },
     closeIcon: {
-        width: wp(6),
-        height: wp(6),
-        tintColor: '#9CA3AF',
+        width: wp(4),
+        height: wp(4),
+        tintColor: '#FFFFFF',
     },
     listContent: {
         paddingBottom: hp(5),

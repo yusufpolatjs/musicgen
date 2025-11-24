@@ -1,7 +1,7 @@
 export default {
   defaultBg: require('../assets/images/defaultBg.png'),
   closeIcon: require('../assets/images/closeIcon.png'),
-  guide_Bg: require('../assets/images/guide_Bg.jpg'),
+
   leftArrow: require('../assets/images/leftArrow.png'),
   rate: require('../assets/images/rate.png'),
   privacy: require('../assets/images/privacy.png'),
@@ -9,14 +9,12 @@ export default {
   notification: require('../assets/images/notification.png'),
   sss: require('../assets/images/sss.png'),
   rightArrow: require('../assets/images/rightArrow.png'),
-  sun: require('../assets/images/sun.png'),
-  moon: require('../assets/images/moon.png'),
+
   exit: require('../assets/images/exit.png'),
   delete: require('../assets/images/delete.png'),
-  headerBg: require('../assets/images/headerBg.jpg'),
-  plus: require('../assets/images/plus.png'),
+
   star: require('../assets/images/star.png'),
-  balloon: require('../assets/images/balloon.png'),
+
   settings: require('../assets/images/settings.png'),
   guide_icon_dark_bg: require('../assets/images/guide_icon_dark_bg.png'),
   guide_icon_light_bg: require('../assets/images/guide_icon_light_bg.png'),
@@ -30,94 +28,52 @@ export default {
   error: require('../assets/images/error.png'),
   success: require('../assets/images/success.png'),
   download: require('../assets/images/download.png'),
-  light_no_data: require('../assets/images/light_no_data.png'),
+  other: require('../assets/images/other.png'),
+  premium: require('../assets/images/premium.png'),
+  plus: require('../assets/images/plus.png'),
+
   dark_no_data: require('../assets/images/dark_no_data.png'),
   chat: require('../assets/images/chat.png'),
-  firstMessage: require('../assets/images/firstMessage.png'),
+
   messagePart: require('../assets/images/messagePart.png'),
   arrow: require('../assets/images/arrow.png'),
-  messageCount: require('../assets/images/messageCount.png'),
-  firstMessageBg: require('../assets/images/firstMessageBg.png'),
-  pinkFlame: require('../assets/images/pinkFlame.png'),
-  purpleFlame: require('../assets/images/purpleFlame.png'),
+
   copy: require('../assets/images/copy.png'),
-  other: require('../assets/images/other.png'),
+
   video: require('../assets/images/video.png'),
   voice: require('../assets/images/voice.png'),
   gif: require('../assets/images/gif.png'),
   sticker: require('../assets/images/sticker.png'),
-  mostMessageDay: require('../assets/images/mostMessageDay.png'),
-  flareWhite: require('../assets/images/flareWhite.png'),
-  evening_icon: require('../assets/images/evening_icon.png'),
+
   morning_icon: require('../assets/images/morning_icon.png'),
-  afternoon_icon: require('../assets/images/afternoon_icon.png'),
-  night_icon: require('../assets/images/night_icon.png'),
+
   logo: require('../assets/images/logo.png'),
   edit: require('../assets/images/edit.png'),
   trash: require('../assets/images/trash.png'),
   whatsapp: require('../assets/images/whatsapp.png'),
-  premiumBg: require('../assets/images/premiumBg.png'),
-  premiumTitle: require('../assets/images/premiumTitle.png'),
+
   lang: require('../assets/images/lang.png'),
   lockIcon: require('../assets/images/lockIcon.png'),
   magnifier: require('../assets/images/magnifier.png'),
-  premiumTitleLight: require('../assets/images/premiumTitleLight.png'),
-  premiumHeart: require('../assets/images/premiumHeart.png'),
+
   success1: require('../assets/images/success1.png'),
   support: require('../assets/images/support.png'),
 
-  evening: require('../assets/images/evening.png'),
-  noon: require('../assets/images/noon.png'),
-  morning: require('../assets/images/morning.png'),
+
 
   instagram: require('../assets/images/instagram.png'),
-  facebook: require('../assets/images/facebook.png'),
+
   tiktok: require('../assets/images/tiktok.png'),
 
-  layout1: require('../assets/images/layout1.png'),
-  layout2: require('../assets/images/layout2.png'),
-  layout3: require('../assets/images/layout3.png'),
-  layout4: require('../assets/images/layout4.png'),
-  layout5: require('../assets/images/layout5.png'),
-  layout6: require('../assets/images/layout6.png'),
-  layout7: require('../assets/images/layout7.png'),
-  layout8: require('../assets/images/layout8.png'),
-  layout9: require('../assets/images/layout9.png'),
-  layout10: require('../assets/images/layout10.png'),
-  layout11: require('../assets/images/layout11.png'),
-  layout12: require('../assets/images/layout12.png'),
-  layout13: require('../assets/images/layout13.png'),
-  layout14: require('../assets/images/layout14.png'),
-  layout15: require('../assets/images/layout15.png'),
-  layout16: require('../assets/images/layout16.png'),
-  layout17: require('../assets/images/layout17.png'),
-  layout18: require('../assets/images/layout18.png'),
-  layout19: require('../assets/images/layout19.png'),
-  layout20: require('../assets/images/layout20.png'),
-  layout21: require('../assets/images/layout21.png'),
-  layout22: require('../assets/images/layout22.png'),
-
   /* background */
-  onboarding_light_bg: require('../assets/images/onboarding_light_bg.png'),
-  onboarding_dark_bg: require('../assets/images/onboarding_dark_bg.png'),
+
   deneme: require('../assets/images/deneme.png'),
-  messageCountBgLight: require('../assets/images/messageCountBgLight.png'),
-  messageCountBgDark: require('../assets/images/messageCountBgDark.png'),
-  longestMessageBgLight: require('../assets/images/longestMessage_light.png'),
-  longestMessageBgDark: require('../assets/images/longestMessage_dark.png'),
+
   storyBg: require('../assets/images/storyBg.png'),
-  lock_dark: require('../assets/images/lock_dark.png'),
-  lock_light: require('../assets/images/lock_light.png'),
+
 
   /* Premium Page */
-  premium_icon1: require('../assets/images/premium_icon1.png'),
-  premium_icon2: require('../assets/images/premium_icon2.png'),
-  premium_icon3: require('../assets/images/premium_icon3.png'),
-  premium_icon4: require('../assets/images/premium_icon4.png'),
-  premium_icon_bg: require('../assets/images/premium_icon_bg.png'),
-  premium_modal_bg: require('../assets/images/premium_modal_bg.png'),
-  orange_box: require('../assets/images/orange_box.png'),
-  premium: require('../assets/images/premium.png'),
+
   restore: require('../assets/images/restore.png'),
   wpause: require('../assets/images/wpause.png'),
   wplay: require('../assets/images/wplay.png'),
@@ -155,6 +111,7 @@ export default {
   pt: require('../assets/images/Flag/pt.png'),
   tr: require('../assets/images/Flag/tr.png'),
   en: require('../assets/images/Flag/en.png'),
+  ar: require('../assets/images/Flag/ar.png'),
 
   disk: require('../assets/images/disk.png'),
   play: require('../assets/images/play.png'),

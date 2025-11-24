@@ -90,6 +90,8 @@ const StackNavigation = observer(() => {
       {openModal('CustomModal') && <Modals.CustomModal />}
       {openModal('CreateCollectionModal') && <Modals.CreateCollectionModal />}
       {openModal('AddMusicToCollectionModal') && <Modals.AddMusicToCollectionModal />}
+      {openModal('PremiumRequiredModal') && <Modals.PremiumRequiredModal />}
+      {openModal('LimitExpiredModal') && <Modals.LimitExpiredModal />}
       <FlashMessage
         style={{
           marginHorizontal: '5%',

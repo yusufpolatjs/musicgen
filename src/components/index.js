@@ -23,6 +23,9 @@ export { default as CustomModal } from './Modal/CustomModal';
 export { default as ConversationTypeModal } from './ConversationTypeModal';
 export { default as CreateCollectionModal } from './Modal/CreateCollectionModal';
 export { default as AddMusicToCollectionModal } from './Modal/AddMusicToCollectionModal';
+export { default as PremiumRequiredModal } from './Modal/PremiumRequiredModal';
+export { default as LimitExpiredModal } from './Modal/LimitExpiredModal';
+export { default as UploadSourceModal } from './Modal/UploadSourceModal';
 
 import AnimatedCheckbox from './AnimatedCheckbox';
 

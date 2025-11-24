@@ -374,7 +374,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
     marginHorizontal: wp(5),
-    marginBottom: hp(3),
+
     paddingHorizontal: wp(4),
     height: hp(6),
     borderRadius: wp(3),

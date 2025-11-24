@@ -138,7 +138,7 @@ const Main = observer(
             <TouchableOpacity
               onPress={() => {
                 UTILITY.Vibrate('soft');
-                navigate('Guide');
+                navigate('Create');
               }}
               style={styles.createButton}>
               <Image
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#1A1B2E',
   },
   scrollContent: {
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : hp(6),
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + hp(2) : hp(8),
   },
   header: {
     flexDirection: 'row',
@@ -241,6 +241,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: wp(5),
     marginBottom: hp(3),
+
   },
   logo: {
     fontSize: RFValue(20),

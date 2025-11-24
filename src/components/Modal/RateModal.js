@@ -92,6 +92,7 @@ const RateModal = observer(props => {
             height: wp(20),
             marginTop: hp(4),
             marginBottom: hp(2),
+            tintColor: '#FFFFFF',
           }}
           source={images.rate}
           resizeMode="contain"

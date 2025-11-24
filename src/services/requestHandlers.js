@@ -87,6 +87,7 @@ const HandleRequest = {
         store.update('isRating', user?.is_rated);
         store.update('isBanned', user?.is_banned);
         store.update('appConfig', config);
+        store.update('freeTrial', config?.free_trial || false);
         store.update(
           'LayoutPremiumStatus',
           Object.keys(layout_premium_status)?.length < 1
@@ -245,6 +246,27 @@ const HandleRequest = {
 
       console.log('📥 Response Status:', response?.status);
       console.log('📥 Response Data:', JSON.stringify(response?.data, null, 2));
+
+      // Check for premium_required error
+      if (response?.data?.premium_required === true) {
+        return {
+          success: false,
+          error: 'premium_required',
+          message: response?.data?.message,
+        };
+      }
+
+      // Check for limit_expired error
+      if (response?.data?.limit_expired === true) {
+        store.update('limitResetDate', response?.data?.reset_date);
+        store.update('LimitExpiredModal', true);
+        return {
+          success: false,
+          error: 'limit_expired',
+          message: response?.data?.message,
+          reset_date: response?.data?.reset_date,
+        };
+      }
 
       return response?.data;
     } catch (error) {
@@ -492,6 +514,68 @@ const HandleRequest = {
     } catch (error) {
       console.error('Delete Collection error:', error);
       return false;
+    }
+  },
+
+  // Direct Music Creation Handler
+  createDirectMusic: async (musicData) => {
+    try {
+      const device_id = await appConfig.uniqueDeviceID;
+      const platform = Platform.OS;
+
+      const requestData = {
+        device_id,
+        platform,
+        ...musicData,
+      };
+
+      console.log('Music Data', musicData)
+
+      const response = await ENDPOINTS.createDirectMusic(requestData);
+
+      // Check for premium_required error
+      if (response?.data?.premium_required === true) {
+        // Don't open modal, let the screen handle navigation
+        return {
+          success: false,
+          error: 'premium_required',
+          message: response?.data?.message,
+        };
+      }
+
+      // Check for limit_expired error
+      if (response?.data?.limit_expired === true) {
+        store.update('limitResetDate', response?.data?.reset_date);
+        store.update('LimitExpiredModal', true);
+        return {
+          success: false,
+          error: 'limit_expired',
+          message: response?.data?.message,
+          reset_date: response?.data?.reset_date,
+        };
+      }
+
+      // Success case
+      if (response?.data?.success === true) {
+        return {
+          success: true,
+          data: response?.data?.data,
+        };
+      }
+
+      // Generic error
+      return {
+        success: false,
+        error: 'generic',
+        message: response?.data?.message || 'Music creation failed',
+      };
+    } catch (error) {
+      console.error('Create Direct Music error:', error);
+      return {
+        success: false,
+        error: 'exception',
+        message: error.message,
+      };
     }
   },
 };

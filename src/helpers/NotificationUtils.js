@@ -1,8 +1,8 @@
-import {OneSignal} from 'react-native-onesignal';
+import { OneSignal } from 'react-native-onesignal';
 import store from '../store/store';
 
 const OneSignalInit = async () => {
-  OneSignal.initialize('e665ee9b-e85c-45c0-af84-b6814727d6d6');
+  OneSignal.initialize('522b173b-b9bf-496e-b279-14bb75372cb4');
 };
 
 const OneSignalPrompt = async () => {

@@ -1,4 +1,4 @@
-import {Platform} from 'react-native';
+import { Platform } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as RNLocalize from 'react-native-localize';
 
@@ -54,10 +54,10 @@ class ConfigurationManager {
 const CONSTANTS = {
   REVENUE_CAT: {
     GOOGLE: 'goog_lzLZhpeKxpJWZtUOVVNNubuPwbr',
-    APPLE: 'goog_lzLZhpeKxpJWZtUOVVNNubuPwbr',
+    APPLE: 'appl_SiUNZUpuxBujmVoJtVsZzZXaBBT',
   },
   ONESIGNAL: {
-    APP_ID: '9a12713e-3ebb-47fa-b0f7-fcd688da8c24',
+    APP_ID: '522b173b-b9bf-496e-b279-14bb75372cb4',
   },
   ENDPOINTS: {
     API: 'https://wastat.apprax.com',

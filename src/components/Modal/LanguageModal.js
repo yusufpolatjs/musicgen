@@ -6,38 +6,60 @@ import {
   StyleSheet,
   TouchableOpacity,
   Image,
-  FlatList,
-  Platform,
+  ScrollView,
+  Modal,
   Pressable,
+  Animated,
+  Easing,
 } from 'react-native';
-import Modal, {
-  ModalAnimationType,
-  ModalPosition,
-  SwipeDirection,
-} from '../Library/Modal';
 import { wp, hp, RFValue } from '../../helpers/Responsive';
 import { FONTS, images } from '../../constants';
 import store from '../../store/store';
 import Lang from '../../language';
 import { useNavigation } from '@react-navigation/native';
-import * as Animatable from 'react-native-animatable';
 
 const LanguageModal = observer(props => {
   const [isVisible, setIsVisible] = useState(store.LanguageModal);
   const [selectedLanguage, setSelectedLanguage] = useState(store.appLang);
+  const slideAnim = React.useRef(new Animated.Value(hp(90))).current;
 
   const close = () => {
-    setIsVisible(false);
-    setTimeout(() => {
-      store.update('LanguageModal', false);
-    }, 400);
+    Animated.timing(slideAnim, {
+      toValue: hp(90),
+      duration: 500,
+      easing: Easing.in(Easing.cubic),
+      useNativeDriver: true,
+    }).start(() => {
+      setIsVisible(false);
+      setTimeout(() => {
+        store.update('LanguageModal', false);
+      }, 100);
+    });
   };
 
-  useEffect(() => { }, [store.appLang]);
+  useEffect(() => {
+    setIsVisible(store.LanguageModal);
+    if (store.LanguageModal) {
+      slideAnim.setValue(hp(90));
+      Animated.timing(slideAnim, {
+        toValue: 0,
+        duration: 600,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }).start();
+    }
+  }, [store.LanguageModal]);
 
   const languagesData = [
     { lang: 'Türkçe', langCode: 'tr' },
     { lang: 'English', langCode: 'en' },
+    { lang: 'العربية', langCode: 'ar' },
+    { lang: 'Deutsch', langCode: 'de' },
+    { lang: 'Español', langCode: 'es' },
+    { lang: 'Français', langCode: 'fr' },
+    { lang: 'Indonesia', langCode: 'id' },
+    { lang: 'Italiano', langCode: 'it' },
+    { lang: 'Português', langCode: 'pt' },
   ];
 
   const LANGUAGES = languagesData.map((language, index) => ({
@@ -96,7 +118,7 @@ const LanguageModal = observer(props => {
               },
             ]}>
             <Image
-              tintColor={selectedLanguage === value ? '#1A1B2E' : 'transparent'}
+              tintColor={selectedLanguage === value ? '#FFFFFF' : 'transparent'}
               style={{
                 width: wp(3),
                 height: wp(3),
@@ -112,162 +134,131 @@ const LanguageModal = observer(props => {
 
   return (
     <Modal
-      onSwipeComplete={close}
-      isVisible={isVisible}
-      onBackdropPress={close}
-      animationType={ModalAnimationType.SLIDE_FROM_BOTTOM}
-      position={ModalPosition.BOTTOM}
-      swipeDirection={SwipeDirection.BOTTOM}
-      animationInTiming={800}
-      animationOutTiming={400}
-      backdropColor="rgba(0, 0, 0, 0.8)">
-      <View
-        style={[
-          styles.container,
-          {
-            backgroundColor: '#1A1B2E',
-          },
-        ]}>
-        <TouchableOpacity
-          style={{
-            width: wp(11),
-            height: wp(11),
-            alignItems: 'center',
-            justifyContent: 'center',
-            borderRadius: wp(100),
-            backgroundColor: !store.isDarkMode
-              ? 'rgba(0,0,0,0.1)'
-              : 'rgba(0,0,0,0.3)',
-            borderWidth: 1,
-            borderColor: 'rgba(255,255,255,0.3)',
-            position: 'absolute',
-            top: hp(5),
-            right: wp(5),
-            zIndex: 1000,
-          }}
-          onPress={() => {
-            close();
-          }}>
-          <Image
-            resizeMode="contain"
-            source={images.closeIcon}
-            tintColor="#FFFFFF"
-            style={{ width: wp(3.5), height: wp(3.5) }}
-          />
-        </TouchableOpacity>
-        {/* Language Icon */}
-        <Image
-          style={{
-            width: wp(20),
-            height: wp(20),
-            marginTop: hp(6),
-            marginBottom: hp(2),
-          }}
-          source={images.lang}
-          resizeMode="contain"
-        />
-
-        <Text
+      visible={isVisible}
+      transparent={true}
+      animationType="none"
+      onRequestClose={close}>
+      <View style={styles.modalOverlay}>
+        <Animated.View
           style={[
-            styles.header,
-            { color: '#FFFFFF' },
+            styles.modalContent,
+            {
+              transform: [{ translateY: slideAnim }],
+            },
           ]}>
-          {Lang.Language_Text_01}
-        </Text>
-        <FlatList
-          style={{ flex: 1 }}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingTop: hp(2) }}
-          data={LANGUAGES}
-          renderItem={({ item, index }) => {
-            return (
+          {/* Close Button */}
+          <TouchableOpacity
+            style={styles.closeButton}
+            onPress={close}>
+            <Image
+              resizeMode="contain"
+              source={images.closeIcon}
+              tintColor="#FFFFFF"
+              style={{ width: wp(3.5), height: wp(3.5) }}
+            />
+          </TouchableOpacity>
+
+          {/* Language Icon */}
+          <Image
+            style={styles.langIcon}
+            source={images.lang}
+            resizeMode="contain"
+          />
+
+          {/* Title */}
+          <Text style={styles.header}>
+            {Lang.Language_Text_01}
+          </Text>
+
+          {/* Scrollable Language List */}
+          <ScrollView
+            style={styles.scrollView}
+            contentContainerStyle={styles.scrollViewContent}
+            showsVerticalScrollIndicator={true}>
+            {LANGUAGES.map((item, index) => (
               <LanguagesButton
+                key={index}
                 value={item.langCode}
                 imageName={item.image}
                 language={item.lang}
               />
-            );
-          }}
-          keyExtractor={(item, index) => index.toString()}
-        />
+            ))}
+          </ScrollView>
 
-        <TouchableOpacity
-          onPress={() => {
-            changeLanguage(selectedLanguage);
-          }}
-          style={[
-            styles.button,
-            {
-              backgroundColor: store.theme?.colors?.buttonBackground,
-              alignItems: 'center',
-              justifyContent: 'center',
-            },
-          ]}>
-          <Text
-            style={[
-              styles.buttonText,
-              { color: store.theme?.colors?.backgroundGray },
-            ]}>
-            {Lang.Language_Text_02}
-          </Text>
-        </TouchableOpacity>
+          {/* Apply Button */}
+          <TouchableOpacity
+            onPress={() => {
+              changeLanguage(selectedLanguage);
+            }}
+            style={styles.button}>
+            <Text style={styles.buttonText}>
+              {Lang.Language_Text_02}
+            </Text>
+          </TouchableOpacity>
+        </Animated.View>
       </View>
     </Modal>
   );
 });
 
 const styles = StyleSheet.create({
-  container: {
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    justifyContent: 'flex-end',
+  },
+  modalContent: {
     width: wp(100),
     height: hp(90),
-    borderRadius: wp(5),
+    backgroundColor: '#1A1B2E',
+    borderTopLeftRadius: wp(5),
+    borderTopRightRadius: wp(5),
     alignItems: 'center',
-    justifyContent: 'flex-end',
-    position: 'absolute',
-    alignSelf: 'center',
-    overflow: 'hidden',
-    bottom: hp(2.5),
+    paddingTop: hp(2),
     paddingBottom: hp(3),
   },
-  ppContainer: {
-    width: wp(17),
-    height: wp(17),
-    borderRadius: wp(5),
-    backgroundColor: '#060B15',
-    borderWidth: 1,
-    borderColor: '#822fff',
+  closeButton: {
+    width: wp(11),
+    height: wp(11),
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: hp(2),
+    borderRadius: wp(100),
+    backgroundColor: 'rgba(0,0,0,0.3)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.3)',
+    position: 'absolute',
+    top: hp(2),
+    right: wp(5),
+    zIndex: 1000,
+  },
+  langIcon: {
+    width: wp(14),
+    height: wp(14),
+    marginTop: hp(4),
+    marginBottom: hp(2),
+    tintColor: '#F4C430',
   },
   header: {
-    color: 'white',
+    color: '#FFFFFF',
     fontSize: RFValue(16),
     width: wp(80),
     fontFamily: FONTS.bold,
     textAlign: 'center',
     marginBottom: hp(2),
   },
-  info: {
-    color: '#EFEFF1',
-    fontSize: RFValue(12),
-    width: wp(80),
-    fontFamily: FONTS.light,
-    textAlign: 'center',
-    marginTop: hp(2),
-    lineHeight: hp(2.5),
+  scrollView: {
+    width: '100%',
+    flex: 1,
   },
-  cancelText: {
-    color: '#EFEFF1',
-    fontSize: RFValue(11),
-    fontFamily: FONTS.medium,
-    textAlign: 'center',
-    marginTop: hp(2.5),
+  scrollViewContent: {
+    alignItems: 'center',
+    paddingVertical: hp(1),
   },
   button: {
     width: wp(80),
     height: hp(7),
     borderRadius: wp(4),
+    backgroundColor: '#F4C430',
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: hp(2),
@@ -275,8 +266,8 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: RFValue(13),
     fontFamily: FONTS.semibold,
+    color: '#1A1B2E',
   },
-
   containerButton: {
     width: wp(90),
     height: hp(10),
@@ -286,15 +277,12 @@ const styles = StyleSheet.create({
     marginVertical: hp(0.5),
     borderRadius: wp(5),
   },
-
   cntnr: {
     width: wp(90),
     height: hp(10),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginVertical: hp(0.5),
-    borderRadius: wp(5),
     paddingHorizontal: wp(5),
   },
   sttngsimgs: {
@@ -309,7 +297,6 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.semibold,
     width: wp(30),
   },
-
   checkview: {
     width: wp(8),
     height: wp(8),

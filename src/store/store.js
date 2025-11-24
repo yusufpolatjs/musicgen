@@ -110,6 +110,14 @@ class Store {
   CreateCollectionModal = false;
   AddMusicToCollectionModal = false;
 
+  // ⭐⭐ FREE TRIAL & LIMIT PROPERTIES ⭐⭐ //
+  freeTrial = false; // false = not used (can create), true = used (premium required)
+  limitExpired = false;
+  limitResetDate = null;
+  monthlyMusicCount = 0;
+  countFree = 1; // Free user: 1 music creation allowed
+  countPremium = 10; // Premium user: 10 music creations per month
+
   // ⭐⭐ MODAL PROPERTIES ⭐⭐ //
   LoadingModal = false;
   LanguageModal = false;
@@ -123,9 +131,12 @@ class Store {
   CustomModal = false;
   CreateCollectionModal = false;
   AddMusicToCollectionModal = false;
+  PremiumRequiredModal = false;
+  LimitExpiredModal = false;
+  UploadSourceModal = false;
   isDarkMode = false;
   theme = lightTheme; // Default olarak light theme
-  mainTheme = null;
+  mainTheme = 'dark';
   customModalProps = {
     title: '',
     description: '',
@@ -159,6 +170,9 @@ class Store {
         'onboardingCompleted',
         'premiumBackCount',
         'isPremiumDiscount',
+        'freeTrial',
+        'countFree',
+        'countPremium',
       ],
       storage: AsyncStorage,
     });

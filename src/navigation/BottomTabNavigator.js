@@ -6,6 +6,7 @@ import * as Screens from '../screens';
 import { images } from '../constants';
 import { hp, wp } from '../helpers/Responsive';
 import UTILITY from '../helpers/Utility';
+import Lang from '../language';
 
 const Tab = createBottomTabNavigator();
 
@@ -36,7 +37,7 @@ const BottomTabNavigator = observer(({ navigation }) => {
         name="MainTab"
         component={Screens.Main}
         options={{
-          tabBarLabel: 'Keşfet',
+          tabBarLabel: Lang.BottomTab_Explore,
           tabBarIcon: ({ focused }) => (
             <Image
               source={images.bottomBarLeft}
@@ -69,7 +70,7 @@ const BottomTabNavigator = observer(({ navigation }) => {
         name="HistoryTab"
         component={Screens.History}
         options={{
-          tabBarLabel: 'Kütüphane',
+          tabBarLabel: Lang.BottomTab_Library,
           tabBarIcon: ({ focused }) => (
             <Image
               source={images.bottomBarRight}

@@ -315,7 +315,7 @@ const Player = observer(({ navigation, route: { params } }) => {
 
       // Android'de onay modalı göster
       store.customModalProps = {
-        title: 'Müziği İndir',
+        title: Lang.Player_Download_Title,
         description: Lang.Player_Download_Description,
         mainButton: {
           text: Lang.Player_Download_Button,
@@ -436,7 +436,7 @@ const Player = observer(({ navigation, route: { params } }) => {
   const deleteMusic = async () => {
     try {
       store.customModalProps = {
-        title: 'Müziği Sil',
+        title: Lang.Player_Delete_Title,
         description: Lang.Player_Delete_Confirmation,
         mainButton: {
           text: Lang.Player_Delete_Button,

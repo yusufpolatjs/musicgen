@@ -1,6 +1,6 @@
-import analytics, {firebase} from '@react-native-firebase/analytics';
-import {observer} from 'mobx-react-lite';
-import React, {useCallback, useEffect} from 'react';
+import analytics, { firebase } from '@react-native-firebase/analytics';
+import { observer } from 'mobx-react-lite';
+import React, { useCallback, useEffect } from 'react';
 import {
   AppState,
   NativeEventEmitter,
@@ -9,8 +9,8 @@ import {
   Appearance,
   useColorScheme,
 } from 'react-native';
-import {Settings} from 'react-native-fbsdk-next';
-import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import { Settings } from 'react-native-fbsdk-next';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {
   CheckNotification,
   OneSignalInit,
@@ -19,8 +19,8 @@ import Purchase from './src/helpers/Purchase';
 import UTILITY from './src/helpers/Utility';
 import StackNavigation from './src/navigation';
 import store from './src/store/store';
-import {darkTheme, lightTheme} from './src/constants/theme';
-import {OneSignal} from 'react-native-onesignal';
+import { darkTheme, lightTheme } from './src/constants/theme';
+import { OneSignal } from 'react-native-onesignal';
 import HandleRequest from './src/services/requestHandlers';
 import Lang from './src/language';
 
@@ -184,15 +184,7 @@ const App = observer(() => {
     };
   }, []);
 
-  useEffect(() => {
-    if (!store.mainTheme) {
-      const colorScheme = Appearance.getColorScheme();
-      const newTheme = colorScheme === 'dark' ? darkTheme : lightTheme;
-      store.update('theme', newTheme);
-      store.update('isDarkMode', colorScheme === 'dark');
-      store.update('mainTheme', newTheme);
-    }
-  }, []);
+
 
   return (
     <GestureHandlerRootView>
