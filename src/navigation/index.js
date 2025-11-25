@@ -23,8 +23,7 @@ const SCREENS = [
   { name: 'Premium', component: Screens.Premium },
   { name: 'Settings', component: Screens.Settings },
   { name: 'Main', component: BottomTabNavigator },
-  { name: 'Preview', component: Screens.Preview },
-  { name: 'Guide', component: Screens.Guide },
+
   { name: 'Analyze', component: Screens.Analyze },
   { name: 'Detail', component: Screens.Detail },
   { name: 'Onboarding', component: Screens.Onboarding },

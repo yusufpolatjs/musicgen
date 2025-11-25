@@ -128,31 +128,44 @@ const Create = observer(
     // Dosya seç (fallback)
     const pickDocument = async () => {
       try {
+        console.log('📂 pickDocument başladı');
+        console.log('📂 DocumentPicker.getDocumentAsync çağrılıyor...');
+
         const result = await DocumentPicker.getDocumentAsync({
           type: 'application/zip',
           copyToCacheDirectory: true,
         });
 
+        console.log('📂 DocumentPicker sonucu:', result);
+
         if (result.canceled) {
+          console.log('❌ Kullanıcı dosya seçimini iptal etti');
           return;
         }
 
         const file = result.assets[0];
+        console.log('📄 Seçilen dosya:', file);
 
         // Dosya uzantısını kontrol et
         const fileName = file.name || file.uri.split('/').pop();
         const fileExtension = fileName.split('.').pop()?.toLowerCase();
+        console.log('📝 Dosya adı:', fileName);
+        console.log('📝 Dosya uzantısı:', fileExtension);
 
         if (fileExtension !== 'zip') {
+          console.log('❌ Geçersiz dosya uzantısı');
           UTILITY.ToastMessage(Lang.select_file_button, true, 'error');
           return;
         }
 
+        console.log('✅ Dosya geçerli, ConversationModal açılıyor');
         store.update('newSummaryFilePath', file.uri);
         await UTILITY.sleep(250);
         store.update('ConversationModal', true);
       } catch (err) {
-        console.error('Dosya seçme hatası:', err);
+        console.error('💥 Dosya seçme hatası:', err);
+        console.error('Error message:', err.message);
+        console.error('Error stack:', err.stack);
       }
     };
 
@@ -346,6 +359,15 @@ const Create = observer(
           const { music_id, status } = result.data;
 
           console.log('✅ Music creation started:', { music_id, status });
+
+          // Decrement appropriate counter (same as MusicStyleSelection)
+          if (!store.isPremium) {
+            store.update('countFree', store.countFree - 1);
+            console.log('📉 countFree decremented:', store.countFree);
+          } else {
+            store.update('countPremium', store.countPremium - 1);
+            console.log('📉 countPremium decremented:', store.countPremium);
+          }
 
           // MusicGenerating sayfasına navigate (polling için)
           navigate('MusicGenerating', { music_id });
@@ -662,7 +684,7 @@ const Create = observer(
               <View style={styles.genreContainer}>
                 {durations.map((duration) => renderDurationButton(duration))}
               </View>
-              <Text style={styles.creditNote}>{Lang.Create_Credit_Note}</Text>
+
             </View>
           </ScrollView>
         ) : (

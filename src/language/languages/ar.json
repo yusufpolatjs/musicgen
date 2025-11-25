@@ -128,7 +128,7 @@
     "Create_Error_Music_Failed": "تعذر إنشاء الموسيقى. يرجى المحاولة مرة أخرى.",
     "Create_Error_General": "حدث خطأ. يرجى المحاولة مرة أخرى.",
     "Create_Modal_Title": "أنشئ أغنية",
-    "Create_Modal_Description": "سيتم إنفاق 1000 رصيد لإنشاء الأغنية. هل تؤكد؟",
+    "Create_Modal_Description": "سيتم إنشاء أغنية. هل تؤكد؟",
     "Create_Modal_Create_Button": "أنشئ",
     "Create_Modal_Cancel_Button": "تراجع",
     "//": "⭐⭐ CREATE-OPTIONS",
@@ -572,7 +572,7 @@
     "mode_description_1": "السمة",
     "support": "الدعم",
     "//": "⭐⭐ RATE-MODAL",
-    "Rate_Text_01": "عرض ملخص المحادثة!",
+    "Rate_Text_01": "قيّم ChatMelody!",
     "Rate_Text_02": "رأيك يهمنا، يرجى تقييمنا على Google Play لمساعدتنا على تحسين ChatMelody!",
     "Rate_Text_03": "فتح القفل 🔐",
     "Rate_Text_04": "ربما لاحقًا",
@@ -927,5 +927,11 @@
     "UploadSource_WhatsApp_Title": "الاختيار من واتساب",
     "UploadSource_WhatsApp_Description": "افتح واتساب مباشرة واختر المحادثة",
     "UploadSource_File_Title": "اختر ZIP من الملفات",
-    "UploadSource_File_Description": "اختر ملف ZIP المُصدّر"
+    "UploadSource_File_Description": "اختر ملف ZIP المُصدّر",
+    "Premium_Three_Month": "3 أشهر",
+    "Text_ios": "سيتم تجديد اشتراك ChatMelody تلقائيًا ما لم يتم إلغاؤه. يمكنك الإلغاء في أي وقت. سيتم خصم الدفعة من حسابك في App Store. بالاستمرار، فإنك توافق على شروطنا.",
+    "Text_Android": "سيتم تجديد اشتراك ChatMelody تلقائيًا ما لم يتم إلغاؤه. يمكنك الإلغاء في أي وقت. سيتم خصم الدفعة من حسابك في Google Play. بالاستمرار، فإنك توافق على شروطنا.",
+    "Terms_Link": "شروط الخدمة",
+    "Privacy_Link": "سياسة الخصوصية",
+    "Free_Button_Text": "ابدأ التجربة المجانية"
 }

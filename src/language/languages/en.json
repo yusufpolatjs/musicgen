@@ -128,7 +128,7 @@
   "Create_Error_Music_Failed": "Could not create music. Please try again.",
   "Create_Error_General": "An error occurred. Please try again.",
   "Create_Modal_Title": "Create Song",
-  "Create_Modal_Description": "Creating a song will cost 1000 credits. Do you confirm?",
+  "Create_Modal_Description": "A song will be created. Do you confirm?",
   "Create_Modal_Create_Button": "Create",
   "Create_Modal_Cancel_Button": "Cancel",
   "//": "⭐⭐ CREATE-OPTIONS",
@@ -284,6 +284,7 @@
   "Premium_Feature_Share_Desc": "Share on social media and have fun.",
   "Premium_Weekly": "Weekly",
   "Premium_Monthly": "Monthly",
+  "Premium_Three_Month": "3 Months",
   "Premium_Cancel_Anytime": "Cancel Anytime!",
   "Premium_Continue": "Continue",
   "Premium_Terms": "Terms of Use",
@@ -572,7 +573,7 @@
   "mode_description_1": "Theme",
   "support": "Support",
   "//": "⭐⭐ RATE-MODAL",
-  "Rate_Text_01": "View Chat Summary!",
+  "Rate_Text_01": "Rate ChatMelody!",
   "Rate_Text_02": "Your feedback is important to us. Please rate us on Google Play to help us improve ChatMelody!",
   "Rate_Text_03": "Unlock 🔐",
   "Rate_Text_04": "Maybe Later",
@@ -927,5 +928,10 @@
   "UploadSource_WhatsApp_Title": "Select from WhatsApp",
   "UploadSource_WhatsApp_Description": "Open WhatsApp and select a chat",
   "UploadSource_File_Title": "Select ZIP from Files",
-  "UploadSource_File_Description": "Choose an exported ZIP file"
+  "UploadSource_File_Description": "Choose an exported ZIP file",
+  "Text_ios": "Your ChatMelody subscription will automatically renew unless canceled. You can cancel anytime. Payment will be charged to your App Store account. By continuing, you agree to our Terms.",
+  "Text_Android": "Your ChatMelody subscription will automatically renew unless canceled. You can cancel anytime. Payment will be charged to your Google Play account. By continuing, you agree to our Terms.",
+  "Terms_Link": "Terms of Service",
+  "Privacy_Link": "Privacy Policy",
+  "Free_Button_Text": "Start Free Trial"
 }

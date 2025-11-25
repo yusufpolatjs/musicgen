@@ -128,7 +128,7 @@
     "Create_Error_Music_Failed": "Musik konnte nicht erstellt werden. Bitte versuche es erneut.",
     "Create_Error_General": "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
     "Create_Modal_Title": "Lied erstellen",
-    "Create_Modal_Description": "Für das Erstellen des Liedes werden 1000 Credits verbraucht. Bestätigst du?",
+    "Create_Modal_Description": "Ein Lied wird erstellt. Bestätigen Sie?",
     "Create_Modal_Create_Button": "Erstellen",
     "Create_Modal_Cancel_Button": "Abbrechen",
     "//": "⭐⭐ CREATE-OPTIONS",
@@ -572,7 +572,7 @@
     "mode_description_1": "Thema",
     "support": "Support",
     "//": "⭐⭐ RATE-MODAL",
-    "Rate_Text_01": "Chat-Zusammenfassung ansehen!",
+    "Rate_Text_01": "Bewerte ChatMelody!",
     "Rate_Text_02": "Deine Meinung ist uns wichtig. Bitte bewerte uns bei Google Play, um uns zu helfen, ChatMelody zu verbessern!",
     "Rate_Text_03": "Freischalten 🔐",
     "Rate_Text_04": "Vielleicht später",
@@ -927,5 +927,11 @@
     "UploadSource_WhatsApp_Title": "Aus WhatsApp Auswählen",
     "UploadSource_WhatsApp_Description": "WhatsApp öffnen und Chat auswählen",
     "UploadSource_File_Title": "ZIP aus Dateien Wählen",
-    "UploadSource_File_Description": "Exportierte ZIP-Datei auswählen"
+    "UploadSource_File_Description": "Exportierte ZIP-Datei auswählen",
+    "Premium_Three_Month": "3 Monate",
+    "Text_ios": "Ihr ChatMelody-Abonnement wird automatisch verlängert, sofern es nicht gekündigt wird. Sie können jederzeit kündigen. Die Zahlung wird über Ihr App Store-Konto abgebucht. Durch Fortfahren stimmen Sie unseren Bedingungen zu.",
+    "Text_Android": "Ihr ChatMelody-Abonnement wird automatisch verlängert, sofern es nicht gekündigt wird. Sie können jederzeit kündigen. Die Zahlung wird über Ihr Google Play-Konto abgebucht. Durch Fortfahren stimmen Sie unseren Bedingungen zu.",
+    "Terms_Link": "Nutzungsbedingungen",
+    "Privacy_Link": "Datenschutzerklärung",
+    "Free_Button_Text": "Kostenlose Testversion starten"
 }

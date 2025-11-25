@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
         width: '100%',
         height: '100%',
         justifyContent: 'space-between',
-        padding: wp(2.5),
+
     },
     durationBadge: {
         backgroundColor: 'rgba(0, 0, 0, 0.6)',
@@ -197,6 +197,8 @@ const styles = StyleSheet.create({
         paddingVertical: hp(0.5),
         borderRadius: wp(2),
         alignSelf: 'flex-start',
+        marginTop: wp(1),
+        marginLeft: wp(1),
     },
     durationText: {
         color: '#FFFFFF',
@@ -211,6 +213,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         alignSelf: 'flex-end',
+        marginBottom: wp(1),
+        marginRight: wp(1),
     },
     playIcon: {
         width: wp(5),

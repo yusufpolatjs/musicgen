@@ -128,7 +128,7 @@
     "Create_Error_Music_Failed": "Gagal membuat musik. Silakan coba lagi.",
     "Create_Error_General": "Terjadi kesalahan. Silakan coba lagi.",
     "Create_Modal_Title": "Buat Lagu",
-    "Create_Modal_Description": "1000 kredit akan digunakan untuk membuat lagu. Apakah Anda setuju?",
+    "Create_Modal_Description": "Sebuah lagu akan dibuat. Apakah Anda mengonfirmasi?",
     "Create_Modal_Create_Button": "Buat",
     "Create_Modal_Cancel_Button": "Batal",
     "//": "⭐⭐ CREATE-OPTIONS",
@@ -572,7 +572,7 @@
     "mode_description_1": "Tema",
     "support": "Dukungan",
     "//": "⭐⭐ RATE-MODAL",
-    "Rate_Text_01": "Lihat Ringkasan Obrolan!",
+    "Rate_Text_01": "Beri nilai ChatMelody!",
     "Rate_Text_02": "Pendapat Anda penting bagi kami, silakan beri kami nilai di Google Play untuk membantu kami meningkatkan ChatMelody!",
     "Rate_Text_03": "Buka Kunci 🔐",
     "Rate_Text_04": "Mungkin Nanti",
@@ -927,5 +927,11 @@
     "UploadSource_WhatsApp_Title": "Pilih dari WhatsApp",
     "UploadSource_WhatsApp_Description": "Buka WhatsApp dan pilih percakapan",
     "UploadSource_File_Title": "Pilih ZIP",
-    "UploadSource_File_Description": "Pilih file ZIP yang diekspor"
+    "UploadSource_File_Description": "Pilih file ZIP yang diekspor",
+    "Premium_Three_Month": "3 Bulan",
+    "Text_ios": "Langganan ChatMelody Anda akan diperpanjang otomatis kecuali dibatalkan. Anda dapat membatalkannya kapan saja. Pembayaran akan dikenakan melalui akun App Store Anda. Dengan melanjutkan, Anda menyetujui Ketentuan kami.",
+    "Text_Android": "Langganan ChatMelody Anda akan diperpanjang otomatis kecuali dibatalkan. Anda dapat membatalkannya kapan saja. Pembayaran akan dikenakan melalui akun Google Play Anda. Dengan melanjutkan, Anda menyetujui Ketentuan kami.",
+    "Terms_Link": "Ketentuan Layanan",
+    "Privacy_Link": "Kebijakan Privasi",
+    "Free_Button_Text": "Mulai Uji Coba Gratis"
 }

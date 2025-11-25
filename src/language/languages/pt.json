@@ -128,7 +128,7 @@
     "Create_Error_Music_Failed": "Não foi possível criar a música. Por favor, tente novamente.",
     "Create_Error_General": "Ocorreu um erro. Por favor, tente novamente.",
     "Create_Modal_Title": "Criar Música",
-    "Create_Modal_Description": "Serão gastos 1000 créditos para criar a música. Você confirma?",
+    "Create_Modal_Description": "Uma música será criada. Você confirma?",
     "Create_Modal_Create_Button": "Criar",
     "Create_Modal_Cancel_Button": "Desistir",
     "//": "⭐⭐ CREATE-OPTIONS",
@@ -572,7 +572,7 @@
     "mode_description_1": "Tema",
     "support": "Suporte",
     "//": "⭐⭐ RATE-MODAL",
-    "Rate_Text_01": "Veja o Resumo da Conversa!",
+    "Rate_Text_01": "Avalie o ChatMelody!",
     "Rate_Text_02": "Sua opinião é importante para nós, por favor, avalie-nos no Google Play para nos ajudar a melhorar o ChatMelody!",
     "Rate_Text_03": "Desbloquear 🔐",
     "Rate_Text_04": "Talvez Mais Tarde",
@@ -927,5 +927,11 @@
     "UploadSource_WhatsApp_Title": "Selecionar do WhatsApp",
     "UploadSource_WhatsApp_Description": "Abra o WhatsApp e escolha a conversa",
     "UploadSource_File_Title": "Selecionar ZIP",
-    "UploadSource_File_Description": "Selecione o arquivo ZIP exportado"
+    "UploadSource_File_Description": "Selecione o arquivo ZIP exportado",
+    "Premium_Three_Month": "3 Meses",
+    "Text_ios": "Sua assinatura do ChatMelody será renovada automaticamente, a menos que você cancele. Você pode cancelar a qualquer momento. O pagamento será cobrado da sua conta da App Store. Ao continuar, você concorda com nossos Termos.",
+    "Text_Android": "Sua assinatura do ChatMelody será renovada automaticamente, a menos que você cancele. Você pode cancelar a qualquer momento. O pagamento será cobrado da sua conta do Google Play. Ao continuar, você concorda com nossos Termos.",
+    "Terms_Link": "Termos de Serviço",
+    "Privacy_Link": "Política de Privacidade",
+    "Free_Button_Text": "Iniciar Teste Grátis"
 }

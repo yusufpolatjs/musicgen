@@ -6,13 +6,14 @@ import {
     TouchableOpacity,
     Modal,
     Image,
+    Platform,
 } from 'react-native';
 import { observer } from 'mobx-react-lite';
+import LinearGradient from 'react-native-linear-gradient';
 import store from '../../store/store';
 import { hp, wp, RFValue } from '../../helpers/Responsive';
 import { FONTS, images } from '../../constants';
 import Lang from '../../language';
-import LinearGradient from 'react-native-linear-gradient';
 
 const UploadSourceModal = observer(({ onWhatsAppPress, onFilePress }) => {
     const handleClose = () => {
@@ -20,22 +21,18 @@ const UploadSourceModal = observer(({ onWhatsAppPress, onFilePress }) => {
     };
 
     const handleWhatsApp = () => {
-        console.log('📱 WhatsApp seçildi, callback:', typeof onWhatsAppPress);
+        console.log('📱 WhatsApp Selected');
         store.update('UploadSourceModal', false);
         if (onWhatsAppPress) {
-            setTimeout(() => {
-                onWhatsAppPress();
-            }, 100);
+            setTimeout(onWhatsAppPress, 100);
         }
     };
 
     const handleFile = () => {
-        console.log('📁 Dosya seçildi, callback:', typeof onFilePress);
+        console.log('📁 File Selected');
         store.update('UploadSourceModal', false);
         if (onFilePress) {
-            setTimeout(() => {
-                onFilePress();
-            }, 100);
+            setTimeout(onFilePress, 100);
         }
     };
 
@@ -44,199 +41,238 @@ const UploadSourceModal = observer(({ onWhatsAppPress, onFilePress }) => {
             animationType="fade"
             transparent={true}
             visible={store.UploadSourceModal}
-            onRequestClose={handleClose}>
-            <TouchableOpacity
-                style={styles.container}
-                activeOpacity={1}
-                onPress={handleClose}>
+            onRequestClose={handleClose}
+            statusBarTranslucent
+        >
+            <View style={styles.overlay}>
                 <TouchableOpacity
+                    style={styles.backdrop}
                     activeOpacity={1}
-                    onPress={() => { }}
-                    style={styles.modalWrapper}>
-                    <LinearGradient
-                        colors={['#1A1B2E', '#2A2B3E']}
-                        style={styles.content}>
-                        {/* Close Button */}
-                        <TouchableOpacity
-                            style={styles.closeButton}
-                            onPress={handleClose}>
-                            <Image
-                                source={images.closeIcon}
-                                style={styles.closeIcon}
-                            />
-                        </TouchableOpacity>
+                    onPress={handleClose}
+                />
 
-                        {/* Title */}
-                        <Text style={styles.title}>{Lang.UploadSource_Title}</Text>
+                <LinearGradient
+                    colors={['#1A1B2E', '#252638']}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 0, y: 1 }}
+                    style={styles.modalContainer}
+                >
+                    <View style={styles.contentContainer}>
+                        {/* Header Section */}
+                        <View style={styles.header}>
+                            <Text style={styles.title}>{Lang.UploadSource_Title}</Text>
+                            <TouchableOpacity
+                                onPress={handleClose}
+                                style={styles.closeButton}
+                                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                            >
+                                <Image
+                                    source={images.closeIcon}
+                                    style={styles.closeIcon}
+                                />
+                            </TouchableOpacity>
+                        </View>
 
                         {/* Description */}
                         <Text style={styles.description}>
                             {Lang.UploadSource_Description}
                         </Text>
 
-                        {/* WhatsApp Option */}
-                        <TouchableOpacity
-                            style={styles.optionButton}
-                            onPress={handleWhatsApp}>
-                            <LinearGradient
-                                colors={['rgba(37, 211, 102, 0.2)', 'rgba(37, 211, 102, 0.05)']}
-                                style={styles.optionGradient}>
-                                <View style={styles.optionIconContainer}>
-                                    <Image
-                                        source={images.whatsapp}
-                                        style={styles.whatsappIcon}
-                                        resizeMode="contain"
-                                    />
-                                </View>
-                                <View style={styles.optionTextContainer}>
-                                    <Text style={styles.optionTitle}>{Lang.UploadSource_WhatsApp_Title}</Text>
-                                    <Text style={styles.optionDescription}>{Lang.UploadSource_WhatsApp_Description}</Text>
-                                </View>
-                                <Image
-                                    source={images.rightArrow}
-                                    style={styles.arrowIcon}
-                                    resizeMode="contain"
-                                />
-                            </LinearGradient>
-                        </TouchableOpacity>
+                        {/* Action Buttons */}
+                        <View style={styles.actions}>
+                            {/* WhatsApp Button */}
+                            <TouchableOpacity
+                                activeOpacity={0.8}
+                                onPress={handleWhatsApp}
+                                style={styles.buttonContainer}
+                            >
+                                <LinearGradient
+                                    colors={['rgba(37, 211, 102, 0.15)', 'rgba(37, 211, 102, 0.05)']}
+                                    start={{ x: 0, y: 0 }}
+                                    end={{ x: 1, y: 0 }}
+                                    style={styles.buttonGradient}
+                                >
+                                    <View style={styles.buttonInnerContent}>
+                                        <View style={[styles.iconBox, { backgroundColor: 'rgba(37, 211, 102, 0.1)' }]}>
+                                            <Image
+                                                source={images.whatsapp}
+                                                style={[styles.icon, { tintColor: '#25D366' }]}
+                                                resizeMode="contain"
+                                            />
+                                        </View>
+                                        <View style={styles.buttonContent}>
+                                            <Text style={styles.buttonTitle}>{Lang.UploadSource_WhatsApp_Title}</Text>
+                                            <Text style={styles.buttonSubtitle} numberOfLines={1}>
+                                                {Lang.UploadSource_WhatsApp_Description}
+                                            </Text>
+                                        </View>
+                                        <Image
+                                            source={images.rightArrow}
+                                            style={styles.arrow}
+                                            resizeMode="contain"
+                                        />
+                                    </View>
+                                </LinearGradient>
+                            </TouchableOpacity>
 
-                        {/* File Option */}
-                        <TouchableOpacity
-                            style={styles.optionButton}
-                            onPress={handleFile}>
-                            <LinearGradient
-                                colors={['rgba(244, 196, 48, 0.2)', 'rgba(244, 196, 48, 0.05)']}
-                                style={styles.optionGradient}>
-                                <View style={styles.optionIconContainer}>
-                                    <Image
-                                        source={images.upload}
-                                        style={styles.fileIcon}
-                                        resizeMode="contain"
-                                    />
-                                </View>
-                                <View style={styles.optionTextContainer}>
-                                    <Text style={styles.optionTitle}>{Lang.UploadSource_File_Title}</Text>
-                                    <Text style={styles.optionDescription}>{Lang.UploadSource_File_Description}</Text>
-                                </View>
-                                <Image
-                                    source={images.rightArrow}
-                                    style={styles.arrowIcon}
-                                    resizeMode="contain"
-                                />
-                            </LinearGradient>
-                        </TouchableOpacity>
-                    </LinearGradient>
-                </TouchableOpacity>
-            </TouchableOpacity>
+                            {/* File Button */}
+                            <TouchableOpacity
+                                activeOpacity={0.8}
+                                onPress={handleFile}
+                                style={styles.buttonContainer}
+                            >
+                                <LinearGradient
+                                    colors={['rgba(244, 196, 48, 0.15)', 'rgba(244, 196, 48, 0.05)']}
+                                    start={{ x: 0, y: 0 }}
+                                    end={{ x: 1, y: 0 }}
+                                    style={styles.buttonGradient}
+                                >
+                                    <View style={styles.buttonInnerContent}>
+                                        <View style={[styles.iconBox, { backgroundColor: 'rgba(244, 196, 48, 0.1)' }]}>
+                                            <Image
+                                                source={images.zip}
+                                                style={[styles.icon, { tintColor: '#F4C430' }]}
+                                                resizeMode="contain"
+                                            />
+                                        </View>
+                                        <View style={styles.buttonContent}>
+                                            <Text style={styles.buttonTitle}>{Lang.UploadSource_File_Title}</Text>
+                                            <Text style={styles.buttonSubtitle} numberOfLines={1}>
+                                                {Lang.UploadSource_File_Description}
+                                            </Text>
+                                        </View>
+                                        <Image
+                                            source={images.rightArrow}
+                                            style={styles.arrow}
+                                            resizeMode="contain"
+                                        />
+                                    </View>
+                                </LinearGradient>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </LinearGradient>
+            </View>
         </Modal>
     );
 });
 
 const styles = StyleSheet.create({
-    container: {
+    overlay: {
         flex: 1,
-        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+        backgroundColor: 'rgba(0, 0, 0, 0.75)',
         justifyContent: 'center',
         alignItems: 'center',
+        paddingHorizontal: wp(5),
     },
-    modalWrapper: {
-        width: wp(90),
-        borderRadius: wp(6),
-        overflow: 'hidden',
+    backdrop: {
+        ...StyleSheet.absoluteFillObject,
     },
-    content: {
-        padding: wp(6),
-        alignItems: 'center',
-        borderRadius: wp(6),
+    modalContainer: {
+        width: '100%',
+        maxWidth: 400,
+        borderRadius: wp(5),
         borderWidth: 1,
-        borderColor: 'rgba(244, 196, 48, 0.2)',
+        borderColor: 'rgba(255, 255, 255, 0.08)',
+        shadowColor: "#000",
+        shadowOffset: {
+            width: 0,
+            height: 10,
+        },
+        shadowOpacity: 0.5,
+        shadowRadius: 15,
+        elevation: 20,
+        overflow: 'hidden', // Ensure gradient respects border radius
     },
-    closeButton: {
-        position: 'absolute',
-        top: wp(4),
-        right: wp(4),
-        zIndex: 10,
-        width: wp(8),
-        height: wp(8),
-        borderRadius: wp(4),
-        backgroundColor: 'rgba(255, 255, 255, 0.1)',
-        justifyContent: 'center',
+    contentContainer: {
+        padding: wp(5), // Padding is now applied to inner content only
+    },
+    header: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
         alignItems: 'center',
-    },
-    closeIcon: {
-        width: wp(3.5),
-        height: wp(3.5),
-        tintColor: '#FFFFFF',
+        marginBottom: hp(1.5),
     },
     title: {
-        color: '#FFFFFF',
-        fontSize: RFValue(22),
+        fontSize: RFValue(18),
         fontFamily: FONTS.bold,
+        color: '#FFFFFF',
+        flex: 1,
         textAlign: 'center',
-        marginBottom: hp(1),
-        marginTop: hp(2),
+        marginLeft: wp(8),
+    },
+    closeButton: {
+        width: wp(8),
+        height: wp(8),
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(255, 255, 255, 0.08)',
+        borderRadius: wp(4),
+    },
+    closeIcon: {
+        width: wp(3),
+        height: wp(3),
+        tintColor: '#FFFFFF',
+        opacity: 0.7,
     },
     description: {
-        color: '#9CA3AF',
         fontSize: RFValue(13),
         fontFamily: FONTS.regular,
+        color: '#9CA3AF',
         textAlign: 'center',
         marginBottom: hp(3),
-        lineHeight: RFValue(20),
+        lineHeight: RFValue(19),
         paddingHorizontal: wp(2),
     },
-    optionButton: {
+    actions: {
+        gap: hp(1.5),
+    },
+    buttonContainer: {
         width: '100%',
-        marginBottom: hp(2),
         borderRadius: wp(4),
         overflow: 'hidden',
     },
-    optionGradient: {
+    buttonGradient: {
+        borderWidth: 1,
+        borderColor: 'rgba(255, 255, 255, 0.05)',
+        borderRadius: wp(4),
+    },
+    buttonInnerContent: {
         flexDirection: 'row',
         alignItems: 'center',
-        padding: wp(4),
-        borderRadius: wp(4),
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.1)',
+        padding: wp(3.5),
     },
-    optionIconContainer: {
-        width: wp(12),
-        height: wp(12),
-        borderRadius: wp(6),
-        backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    iconBox: {
+        width: wp(11),
+        height: wp(11),
+        borderRadius: wp(3.5),
         justifyContent: 'center',
         alignItems: 'center',
-        marginRight: wp(3),
+        marginRight: wp(3.5),
     },
-    whatsappIcon: {
-        width: wp(7),
-        height: wp(7),
-        tintColor: '#25D366',
+    icon: {
+        width: wp(5.5),
+        height: wp(5.5),
     },
-    fileIcon: {
-        width: wp(7),
-        height: wp(7),
-        tintColor: '#F4C430',
-    },
-    optionTextContainer: {
+    buttonContent: {
         flex: 1,
+        justifyContent: 'center',
     },
-    optionTitle: {
-        color: '#FFFFFF',
+    buttonTitle: {
         fontSize: RFValue(15),
         fontFamily: FONTS.bold,
-        marginBottom: hp(0.5),
+        color: '#FFFFFF',
+        marginBottom: hp(0.4),
     },
-    optionDescription: {
-        color: '#9CA3AF',
+    buttonSubtitle: {
         fontSize: RFValue(11),
-        fontFamily: FONTS.regular,
-        lineHeight: RFValue(16),
+        fontFamily: FONTS.medium,
+        color: 'rgba(255, 255, 255, 0.6)',
     },
-    arrowIcon: {
+    arrow: {
         width: wp(4),
         height: wp(4),
-        tintColor: '#9CA3AF',
+        tintColor: 'rgba(255, 255, 255, 0.4)',
         marginLeft: wp(2),
     },
 });

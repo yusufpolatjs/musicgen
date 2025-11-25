@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1043123372312",
+    "project_id": "chatmelody-2a33b",
+    "storage_bucket": "chatmelody-2a33b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1043123372312:android:6fa755c85f0b5ab2ec9e6d",
+        "android_client_info": {
+          "package_name": "com.chatmelody.orgapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5bKLqDZHsoDsD9pm7mp4jg4atP4f9eQs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

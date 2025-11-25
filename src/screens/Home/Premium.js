@@ -9,6 +9,7 @@ import {
   StatusBar,
   ScrollView,
   Platform,
+  Alert,
 } from 'react-native';
 import { images, FONTS, animations } from '../../constants';
 import Lang from '../../language';
@@ -20,36 +21,60 @@ import { CustomButton } from '../../components';
 import Purchase from '../../helpers/Purchase';
 import { toJS } from 'mobx';
 import * as Animatable from 'react-native-animatable';
+import Purchases from 'react-native-purchases';
+import HandleRequest from '../../services/requestHandlers';
 
 const Premium = observer(
   ({
     props,
-    navigation: { replace, navigate, goBack, isFocused },
+    navigation: { replace, navigate, goBack, isFocused, reset },
     route: { params },
   }) => {
     const [loading, setLoading] = useState(false);
-    const [selectedPackage, setSelectedPackage] = useState('weekly'); // 'weekly' or 'monthly'
+    const [selectedPackage, setSelectedPackage] = useState('weekly'); // 'weekly' or 'three_month'
 
     const makePurchase = async () => {
       try {
+        console.log('🛒 makePurchase başladı');
         setLoading(true);
 
-        const pkg = selectedPackage === 'weekly'
-          ? (store.isPremiumDiscount ? store.availablePackagesDiscount[0] : store.availablePackagesWeekly[0])
-          : store.availablePackagesMonthly[0]; // Assuming monthly package exists in store
+        let pkg;
+        if (selectedPackage === 'weekly') {
+          pkg = store.isPremiumDiscount
+            ? store.availablePackagesDiscount[0]
+            : store.availablePackagesWeekly[0];
+        } else if (selectedPackage === 'three_month') {
+          pkg = store.availablePackagesThreeMonth[0];
+        }
 
-        // Fallback if specific package logic needs adjustment based on store structure
+        // Fallback to weekly if package not found
         const targetPackage = pkg || store.availablePackagesWeekly[0];
+        console.log('📦 Seçilen paket:', targetPackage?.identifier);
 
         const value = await Purchase.makePurchase(toJS(targetPackage));
+        console.log('💳 Purchase.makePurchase sonucu:', value ? 'Başarılı' : 'Başarısız');
+
         if (value) {
-          setTimeout(() => {
-            setLoading(false);
-            navigate('Main');
-          }, 500);
+          console.log('✅ Satın alma başarılı, premium durumu kontrol ediliyor...');
+
+          // Wait for premium status to update
+          const premiumCheckResult = await HandleRequest.handleCheckPremium();
+          console.log('🔍 Premium check sonucu:', premiumCheckResult);
+          console.log('👑 store.isPremium:', store.isPremium);
+
+          setLoading(false);
+          console.log('🧭 Navigation replace yapılıyor...');
+
+          replace('Main');
+
+          console.log('✅ Navigation reset tamamlandı');
+        } else {
+          console.log('❌ Satın alma başarısız');
+          setLoading(false);
         }
-        setLoading(false);
       } catch (error) {
+        console.error('💥 makePurchase hatası:', error);
+        console.error('Error stack:', error.stack);
         setLoading(false);
       }
     };
@@ -137,18 +162,17 @@ const Premium = observer(
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={[styles.subscriptionOption, selectedPackage === 'monthly' && styles.selectedOption]}
-              onPress={() => setSelectedPackage('monthly')}
+              style={[styles.subscriptionOption, selectedPackage === 'three_month' && styles.selectedOption]}
+              onPress={() => setSelectedPackage('three_month')}
             >
-              <Text style={styles.optionTitle}>{Lang.Premium_Monthly}</Text>
+              <Text style={styles.optionTitle}>{Lang.Premium_Three_Month || '3 Aylık'}</Text>
               <Text style={styles.optionPrice}>
-                {/* Placeholder or fetch from store if available */}
-                {'249,99₺'}
+                {store.availablePackagesThreeMonth?.[0]?.product?.priceString || '399,99₺'}
               </Text>
             </TouchableOpacity>
           </View>
 
-          <Text style={styles.cancelText}>{Lang.Premium_Cancel_Anytime}</Text>
+
 
           <CustomButton
             loading={loading}
@@ -163,21 +187,46 @@ const Premium = observer(
             text={Lang.Premium_Continue}
           />
 
-          {/* Footer Links */}
-          <View style={styles.footerLinks}>
+          {/* Restore Purchases Button */}
+          <TouchableOpacity
+            onPress={async () => {
+              UTILITY.Vibrate('soft');
+              try {
+                const customerInfo = await Purchases.restorePurchases();
+                const isPremium = typeof customerInfo.entitlements.active['ChatMelody Pro'] !== 'undefined';
+                if (isPremium) {
+                  Alert.alert('Success', 'Your purchases have been restored!');
+                  Purchase.update(true);
+                  setTimeout(() => navigate('Main'), 500);
+                } else {
+                  Alert.alert('No Purchases Found', 'No previous purchases found for this account.');
+                }
+              } catch (error) {
+                Alert.alert('Error', 'Failed to restore purchases. Please try again.');
+              }
+            }}
+            style={styles.restoreButton}
+          >
+            <Text style={styles.restoreButtonText}>{Lang.restore}</Text>
+          </TouchableOpacity>
+
+          {/* Subscription Info Text */}
+          <Text style={styles.subscriptionInfoText}>
+            {Platform.OS === 'ios' ? Lang.Text_ios : Lang.Text_Android}
+          </Text>
+
+          {/* Legal Links */}
+          <View style={styles.legalLinksContainer}>
             <TouchableOpacity onPress={() => navigate('Terms')}>
-              <Text style={styles.footerLinkText}>{Lang.Premium_Terms}</Text>
+              <Text style={styles.legalLinkText}>{Lang.Terms_Link}</Text>
             </TouchableOpacity>
-            <Text style={styles.footerDot}>•</Text>
+            <Text style={styles.legalDot}> • </Text>
             <TouchableOpacity onPress={() => navigate('Terms')}>
-              {/* Assuming duplicate links in design for visual balance or maybe Privacy Policy */}
-              <Text style={styles.footerLinkText}>{Lang.Premium_Terms}</Text>
-            </TouchableOpacity>
-            <Text style={styles.footerDot}>•</Text>
-            <TouchableOpacity onPress={() => navigate('Terms')}>
-              <Text style={styles.footerLinkText}>{Lang.Premium_Terms}</Text>
+              <Text style={styles.legalLinkText}>{Lang.Privacy_Link}</Text>
             </TouchableOpacity>
           </View>
+
+
 
         </ScrollView>
       </View>
@@ -328,6 +377,42 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.bold,
     fontSize: RFValue(16),
     color: '#000', // Black text on orange button
+  },
+  restoreButton: {
+    alignSelf: 'center',
+    paddingVertical: hp(1.5),
+    marginBottom: hp(2),
+  },
+  restoreButtonText: {
+    fontFamily: FONTS.semibold,
+    fontSize: RFValue(13),
+    color: '#FF9500',
+    textDecorationLine: 'underline',
+  },
+  subscriptionInfoText: {
+    fontFamily: FONTS.regular,
+    fontSize: RFValue(10),
+    color: '#8E8E93',
+    textAlign: 'center',
+    marginHorizontal: wp(8),
+    marginBottom: hp(2),
+    lineHeight: RFValue(14),
+  },
+  legalLinksContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: hp(2),
+  },
+  legalLinkText: {
+    fontFamily: FONTS.semibold,
+    fontSize: RFValue(11),
+    color: '#FF9500',
+    textDecorationLine: 'underline',
+  },
+  legalDot: {
+    color: '#8E8E93',
+    fontSize: RFValue(11),
   },
   footerLinks: {
     flexDirection: 'row',

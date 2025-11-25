@@ -37,7 +37,7 @@ const App = observer(() => {
     await OneSignalInit();
     await Purchase.init();
     await Purchase.getPackages();
-    Settings.setAppID('1906932923428677');
+    Settings.setAppID('2061266571370985');
     Settings.initializeSDK();
     Settings.setAdvertiserIDCollectionEnabled(true);
     await firebase.initializeApp();

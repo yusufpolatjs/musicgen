@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, { Component } from 'react';
 import {
   StyleSheet,
   TouchableWithoutFeedback,
@@ -9,12 +9,12 @@ import {
   Text,
   View,
 } from 'react-native';
-import {isIphoneX, getStatusBarHeight} from 'react-native-iphone-x-helper';
+import { isIphoneX, getStatusBarHeight } from 'react-native-iphone-x-helper';
 import PropTypes from 'prop-types';
 
 import FlashMessageManager from './FlashMessageManager';
-import FlashMessageWrapper, {styleWithInset} from './FlashMessageWrapper';
-import {hp, wp} from '../../helpers/Responsive';
+import FlashMessageWrapper, { styleWithInset } from './FlashMessageWrapper';
+import { hp, wp, RFValue } from '../../helpers/Responsive';
 import appConfig from '../../config/appConfig';
 
 /**
@@ -40,7 +40,7 @@ const MessagePropType = PropTypes.shape({
 /**
  * Non-operation func
  */
-const noop = () => {};
+const noop = () => { };
 
 /**
  * Simple random ID for internal FlashMessage component usage
@@ -61,10 +61,10 @@ function srid() {
 function parseIcon(icon = 'none') {
   if (!!icon && icon !== 'none') {
     if (typeof icon === 'string') {
-      return {icon, position: 'left', style: {}};
+      return { icon, position: 'left', style: {} };
     }
 
-    return {position: 'left', style: {}, ...icon};
+    return { position: 'left', style: {}, ...icon };
   }
 
   return null;
@@ -132,7 +132,7 @@ export function FlashMessageTransition(animValue, position = 'top') {
     });
 
     return {
-      transform: [{translateY}],
+      transform: [{ translateY }],
       opacity,
     };
   } else if (position === 'bottom') {
@@ -142,7 +142,7 @@ export function FlashMessageTransition(animValue, position = 'top') {
     });
 
     return {
-      transform: [{translateY}],
+      transform: [{ translateY }],
       opacity,
     };
   }
@@ -169,7 +169,7 @@ export const renderFlashMessageIcon = (
     return (
       <Image
         style={[styles.flashIcon, style]}
-        source={{uri: DefaultIcons[icon]}}
+        source={{ uri: DefaultIcons[icon] }}
         {...iconProps}
       />
     );
@@ -220,8 +220,8 @@ export const DefaultFlash = React.forwardRef(
         !!iconProps
           ? iconProps
           : 'props' in icon && !!icon.props
-          ? icon.props
-          : {},
+            ? icon.props
+            : {},
       );
     const hasIcon = !!iconView;
 
@@ -238,15 +238,15 @@ export const DefaultFlash = React.forwardRef(
                 styles.defaultFlash,
                 position === 'center' && styles.defaultFlashCenter,
                 position !== 'center' &&
-                  floating &&
-                  styles.defaultFlashFloating,
+                floating &&
+                styles.defaultFlashFloating,
                 hasIcon && styles.defaultFlashWithIcon,
                 !!message.backgroundColor
-                  ? {backgroundColor: message.backgroundColor}
+                  ? { backgroundColor: message.backgroundColor }
                   : !!message.type &&
-                    !!FlashMessage.ColorTheme[message.type] && {
-                      backgroundColor: FlashMessage.ColorTheme[message.type],
-                    },
+                  !!FlashMessage.ColorTheme[message.type] && {
+                    backgroundColor: FlashMessage.ColorTheme[message.type],
+                  },
                 style,
               ],
               wrapperInset,
@@ -260,10 +260,11 @@ export const DefaultFlash = React.forwardRef(
               resizeMode="contain"
               source={message.type === 'danger' ? errorImage : successImage}
               style={{
-                width: wp(12),
-                height: wp(12),
-                marginHorizontal: wp(4),
-                marginTop: wp(-6),
+                width: wp(10),
+                height: wp(10),
+                marginLeft: wp(4),
+                marginRight: wp(3),
+                marginTop: appConfig.dynamicIsland ? hp(2.5) : hp(0.5),
               }}
             />
 
@@ -272,7 +273,7 @@ export const DefaultFlash = React.forwardRef(
                 style={[
                   styles.flashText,
                   hasDescription && styles.flashTitle,
-                  !!message.color && {color: message.color},
+                  !!message.color && { color: message.color },
                   titleStyle,
                 ]}
                 {...textProps}
@@ -284,7 +285,7 @@ export const DefaultFlash = React.forwardRef(
                 <Text
                   style={[
                     styles.flashText,
-                    !!message.color && {color: message.color},
+                    !!message.color && { color: message.color },
                     textStyle,
                   ]}
                   {...textProps}>
@@ -474,8 +475,8 @@ export default class FlashMessage extends Component {
     return !!message && prop in message
       ? message[prop]
       : prop in this.props
-      ? this.props[prop]
-      : null;
+        ? this.props[prop]
+        : null;
   }
   /**
    * Non-public method
@@ -488,7 +489,7 @@ export default class FlashMessage extends Component {
    */
   pressMessage(event) {
     if (!this.state.isHidding) {
-      const {message} = this.state;
+      const { message } = this.state;
       const hideOnPress = this.prop(message, 'hideOnPress');
       const onPress = this.prop(message, 'onPress');
 
@@ -506,7 +507,7 @@ export default class FlashMessage extends Component {
    */
   longPressMessage(event) {
     if (!this.state.isHidding) {
-      const {message} = this.state;
+      const { message } = this.state;
       const hideOnPress = this.prop(message, 'hideOnPress');
       const onLongPress = this.prop(message, 'onLongPress');
 
@@ -523,7 +524,7 @@ export default class FlashMessage extends Component {
    * Non-public method
    */
   toggleVisibility(visible = true, animated = true, done) {
-    const {message} = this.state;
+    const { message } = this.state;
 
     const position = this.prop(message, 'position');
     const animationDuration = this.prop(message, 'animationDuration');
@@ -550,7 +551,7 @@ export default class FlashMessage extends Component {
         }
       };
 
-      this.setState({isHidding: false});
+      this.setState({ isHidding: false });
       this.state.visibleValue.setValue(0);
 
       if (!!onShow && typeof onShow === 'function') {
@@ -576,7 +577,7 @@ export default class FlashMessage extends Component {
     } else {
       const onHide = this.prop(message, 'onHide') || noop;
       const finish = () => {
-        this.setState({message: null, isHidding: false});
+        this.setState({ message: null, isHidding: false });
 
         if (!!onHide && typeof onHide === 'function') {
           onHide(this);
@@ -587,7 +588,7 @@ export default class FlashMessage extends Component {
         }
       };
 
-      this.setState({isHidding: true});
+      this.setState({ isHidding: true });
 
       if (!!hideStatusBar) {
         StatusBar.setHidden(
@@ -619,19 +620,19 @@ export default class FlashMessage extends Component {
     if (!!message) {
       let _message = {};
       if (typeof message === 'string') {
-        _message = {message, description, type};
+        _message = { message, description, type };
       } else if ('message' in message) {
-        _message = {description: null, type: 'default', ...message};
+        _message = { description: null, type: 'default', ...message };
       }
 
       const animated = this.isAnimated(_message);
-      this.setState({message: _message}, () =>
+      this.setState({ message: _message }, () =>
         this.toggleVisibility(true, animated),
       );
       return;
     }
 
-    this.setState({message: null, isHidding: false});
+    this.setState({ message: null, isHidding: false });
   }
   /**
    * Instace ref function to programmatically hide message
@@ -645,7 +646,7 @@ export default class FlashMessage extends Component {
     this.toggleVisibility(false, animated);
   }
   render() {
-    const {message, visibleValue} = this.state;
+    const { message, visibleValue } = this.state;
 
     const {
       MessageComponent,
@@ -720,7 +721,7 @@ const styles = StyleSheet.create({
     zIndex: 99,
   },
   rootTop: {
-    top: appConfig.dynamicIsland ? 15 : 0,
+    top: appConfig.dynamicIsland ? hp(2) : 0,
   },
   rootBottom: {
     bottom: 0,
@@ -736,50 +737,55 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     overflow: 'hidden',
     alignItems: 'center',
+    minHeight: hp(6),
+    paddingVertical: hp(0.5),
   },
   defaultFlashCenter: {
-    margin: 44,
-    borderRadius: 1000,
+    marginHorizontal: wp(2),
+    borderRadius: wp(4),
     overflow: 'hidden',
+    justifyContent: 'center',
   },
   defaultFlashFloating: {
-    marginTop: 10,
-    marginLeft: 12,
-    marginRight: 12,
-    marginBottom: 10,
-    borderRadius: 1000,
-    minHeight: OFFSET_HEIGHT - getStatusBarHeight(),
+    marginTop: hp(1.5),
+    marginHorizontal: wp(4),
+    marginBottom: hp(1.5),
+    borderRadius: wp(4),
+    minHeight: hp(7),
   },
   defaultFlashWithIcon: {
     flexDirection: 'row',
   },
   flashLabel: {
     flexDirection: 'column',
-    marginTop: 10,
+    flex: 1,
+    marginRight: wp(2),
+    // Remove top margin to vertically center with icon
+    marginTop: 0,
+    marginBottom: 0,
+    justifyContent: 'center',
   },
   flashText: {
-    fontSize: 14,
-    lineHeight: 18,
+    fontSize: RFValue(11),
+    lineHeight: RFValue(15),
     color: '#fff',
-    width: wp(65),
   },
   flashTitle: {
-    fontSize: 16,
+    fontSize: RFValue(14),
     fontWeight: '600',
-    marginBottom: 5,
-    width: wp(65),
+    marginBottom: hp(0.3),
   },
   flashIcon: {
     tintColor: '#fff',
-    width: 21,
-    height: 21,
+    width: wp(4),
+    height: wp(4),
   },
   flashIconLeft: {
-    marginLeft: -6,
-    marginRight: 9,
+    marginLeft: wp(2),
+    marginRight: wp(2),
   },
   flashIconRight: {
-    marginRight: -6,
-    marginLeft: 9,
+    marginRight: wp(2),
+    marginLeft: wp(2),
   },
 });

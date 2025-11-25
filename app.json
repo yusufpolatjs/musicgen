@@ -7,12 +7,22 @@
     "icon": "./logo.png",
     "scheme": "chatmelody",
     "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
     "newArchEnabled": true,
     "entryPoint": "./App.js",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.chatmelody.orgapp",
-      "googleServicesFile": "./GoogleService-Info.plist"
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "splash": {
+        "image": "./logo.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#000000"
+      }
     },
     "experiments": {
       "tsconfigPaths": false
@@ -66,14 +76,23 @@
                 "**/support-annotations/**"
               ]
             },
-            "proguardFiles": ["proguard-android.txt", "proguard-rules.pro"]
+            "proguardFiles": [
+              "proguard-android.txt",
+              "proguard-rules.pro"
+            ]
           }
         }
       ],
       [
         "react-native-share",
         {
-          "ios": ["fb", "instagram", "twitter", "tiktoksharesdk", "whatsapp"],
+          "ios": [
+            "fb",
+            "instagram",
+            "twitter",
+            "tiktoksharesdk",
+            "whatsapp"
+          ],
           "android": [
             "com.facebook.katana",
             "com.instagram.android",

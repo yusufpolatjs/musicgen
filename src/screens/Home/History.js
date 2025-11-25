@@ -412,7 +412,7 @@ const styles = StyleSheet.create({
     height: hp(16),
     borderRadius: wp(4),
     justifyContent: 'space-between',
-    padding: wp(2),
+
   },
   durationBadge: {
     backgroundColor: 'rgba(0, 0, 0, 0.6)',
@@ -420,6 +420,8 @@ const styles = StyleSheet.create({
     paddingVertical: hp(0.4),
     borderRadius: wp(2),
     alignSelf: 'flex-start',
+    marginTop: hp(1),
+    marginLeft: wp(1),
   },
   durationText: {
     color: '#FFFFFF',
@@ -434,6 +436,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'flex-end',
+    marginBottom: hp(1),
+    marginRight: wp(1),
   },
   playIcon: {
     width: wp(4),
@@ -467,8 +471,8 @@ const styles = StyleSheet.create({
     marginBottom: hp(4),
   },
   emptyIconCircle: {
-    width: wp(40),
-    height: wp(40),
+    width: wp(20),
+    height: wp(20),
     borderRadius: wp(20),
     backgroundColor: 'rgba(244, 196, 48, 0.15)',
     alignItems: 'center',
@@ -477,8 +481,8 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(244, 196, 48, 0.3)',
   },
   emptyIcon: {
-    width: wp(20),
-    height: wp(20),
+    width: wp(10),
+    height: wp(10),
     tintColor: '#F4C430',
   },
   emptyStateText: {

@@ -128,7 +128,7 @@
   "Create_Error_Music_Failed": "Müzik oluşturulamadı. Lütfen tekrar deneyin.",
   "Create_Error_General": "Bir hata oluştu. Lütfen tekrar deneyin.",
   "Create_Modal_Title": "Şarkı Oluştur",
-  "Create_Modal_Description": "Şarkı oluşturmak için 1000 kredi harcanacaktır. Onaylıyor musunuz?",
+  "Create_Modal_Description": "Şarkı oluşturulacak. Onaylıyor musunuz?",
   "Create_Modal_Create_Button": "Oluştur",
   "Create_Modal_Cancel_Button": "Vazgeç",
   "//": "⭐⭐ CREATE-OPTIONS",
@@ -284,6 +284,7 @@
   "Premium_Feature_Share_Desc": "Sosyal medyada paylaşın ve eğlenin",
   "Premium_Weekly": "Haftalık",
   "Premium_Monthly": "Aylık",
+  "Premium_Three_Month": "3 Aylık",
   "Premium_Cancel_Anytime": "İstediğin Zaman İptal Et!",
   "Premium_Continue": "Devam Et",
   "Premium_Terms": "Kullanım Şartları",
@@ -572,7 +573,7 @@
   "mode_description_1": "Tema",
   "support": "Destek",
   "//": "⭐⭐ RATE-MODAL",
-  "Rate_Text_01": "Sohbet Özetini Görüntüle!",
+  "Rate_Text_01": "ChatMelody'i Değerlendir!",
   "Rate_Text_02": "Görüşlerin bizim için önemli, ChatMelody'i geliştirmemize yardımcı olmak için lütfen bizi Google Play üzerinden derecelendirin!",
   "Rate_Text_03": "Kilidi Aç 🔐",
   "Rate_Text_04": "Belki Daha Sonra",
@@ -927,5 +928,10 @@
   "UploadSource_WhatsApp_Title": "WhatsApp'tan Seç",
   "UploadSource_WhatsApp_Description": "Direkt WhatsApp'ı açıp sohbet seçin",
   "UploadSource_File_Title": "Dosyadan ZIP Seç",
-  "UploadSource_File_Description": "Dışa aktarılmış ZIP dosyasını seçin"
+  "UploadSource_File_Description": "Dışa aktarılmış ZIP dosyasını seçin",
+  "Text_ios": "ChatMelody aboneliğiniz, iptal edilmediği sürece otomatik olarak yenilenir. İstediğiniz zaman iptal edebilirsiniz. Ödeme, App Store hesabınızdan tahsil edilecektir. Devam ederek Şartlarımızı kabul etmiş olursunuz.",
+  "Text_Android": "ChatMelody aboneliğiniz, iptal edilmediği sürece otomatik olarak yenilenir. İstediğiniz zaman iptal edebilirsiniz. Ödeme, Google Play hesabınızdan tahsil edilecektir. Devam ederek Şartlarımızı kabul etmiş olursunuz.",
+  "Terms_Link": "Hizmet Şartları",
+  "Privacy_Link": "Gizlilik Politikası",
+  "Free_Button_Text": "Ücretsiz Denemeyi Başlat"
 }

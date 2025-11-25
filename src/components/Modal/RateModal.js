@@ -39,9 +39,9 @@ const RateModal = observer(props => {
   };
 
   const options = {
-    AppleAppID: appConfig.appId,
-    GooglePackageName: 'com.ChatMelody.app',
-    AmazonPackageName: 'com.ChatMelody.app',
+    AppleAppID: '6755679547',
+    GooglePackageName: 'com.chatmelody.orgapp',
+    AmazonPackageName: 'com.chatmelody.orgapp',
     preferredAndroidMarket: AndroidMarket.Google,
     preferInApp: true,
     openAppStoreIfInAppFails: true,

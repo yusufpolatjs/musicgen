@@ -221,48 +221,12 @@ const Settings = observer(
           })}
         </View>
 
-        <View style={styles.dangerZone}>
-          <SettingsButton
-            line={false}
-            icon={images.delete}
-            text={Lang.delete_account}
-            onPress={async () => {
-              UTILITY.Vibrate('soft');
 
-              store.update('customModalProps', {
-                title: Lang.delete_account,
-                description: Lang.delete_account_description,
-                mainButton: {
-                  text: Lang.detail_page_16,
-                  color: store.theme?.colors?.text,
-                },
-                buttons: [
-                  {
-                    text: Lang.delete_account_button,
-                    color: 'red',
-                    onPress: async () => {
-                      try {
-                        await HandleRequest.handleClearSummary();
-                        store.update('onboardingCompleted', false);
-                        if (Platform.OS === 'ios') {
-                          reset({
-                            index: 0,
-                            routes: [{ name: 'Splash' }],
-                          });
-                        } else {
-                          replace('Splash');
-                        }
-                      } catch (error) {
-                        console.log('error deleting account', error);
-                      }
-                    },
-                  },
-                ],
-              });
-              store.update('CustomModal', true);
-              UTILITY.sleep(100);
-            }}
-          />
+
+        {/* Device ID */}
+        <View style={styles.deviceIdContainer}>
+          <Text style={styles.deviceIdLabel}>Device ID:</Text>
+          <Text style={styles.deviceIdText} selectable>{store.deviceId}</Text>
         </View>
       </View>
     );
@@ -352,6 +316,24 @@ const styles = StyleSheet.create({
     borderRadius: wp(4),
     marginTop: hp(3),
     overflow: 'hidden',
+  },
+  deviceIdContainer: {
+    width: wp(90),
+    marginTop: hp(3),
+    paddingVertical: hp(2),
+    alignItems: 'center',
+  },
+  deviceIdLabel: {
+    fontSize: RFValue(10),
+    fontFamily: FONTS.semibold,
+    color: '#6B7280',
+    marginBottom: hp(0.5),
+  },
+  deviceIdText: {
+    fontSize: RFValue(9),
+    fontFamily: FONTS.regular,
+    color: '#9CA3AF',
+    textAlign: 'center',
   },
 });
 

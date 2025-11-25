@@ -718,7 +718,7 @@ const Player = observer(({ navigation, route: { params } }) => {
                 {
                   type: 'share',
                   icon: images.other,
-                  text: Lang.Player_Share,
+                  text: Platform.OS === 'ios' ? `${Lang.Player_Share} / ${Lang.Player_Text_02}` : Lang.Player_Share,
                   onPress: shareMusic,
                 },
                 {

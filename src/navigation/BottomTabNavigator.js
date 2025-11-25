@@ -17,8 +17,9 @@ const BottomTabNavigator = observer(({ navigation }) => {
         headerShown: false,
         tabBarStyle: {
           backgroundColor: '#1A1B2E',
-          borderTopWidth: 0,
-          height: Platform.OS === 'ios' ? hp(12) : hp(10),
+          borderTopWidth: 0.5,
+          borderTopColor: '#555555',
+          height: Platform.OS === 'ios' ? hp(10) : hp(10),
           paddingBottom: Platform.OS === 'ios' ? hp(4) : hp(2),
           paddingTop: hp(1),
           paddingHorizontal: wp(5),

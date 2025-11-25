@@ -313,7 +313,17 @@ const HandleRequest = {
   handleCheckPremium: async () => {
     try {
       const device_id = await appConfig.uniqueDeviceID;
-      const response = await ENDPOINTS.checkPremium({ device_id });
+      const platform = Platform.OS;
+      const response = await ENDPOINTS.checkPremium({
+        device_id,
+        platform
+      });
+
+      if (response?.data?.status === 'success') {
+        const isPremium = response?.data?.is_premium === true;
+        store.update('isPremium', isPremium);
+      }
+
       return response?.data;
     } catch (error) {
       console.error('Premium hatası:', error);

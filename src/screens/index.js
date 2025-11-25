@@ -6,8 +6,7 @@ export { default as Settings } from './Home/Settings';
 export { default as Premium } from './Home/Premium';
 export { default as Terms } from './Home/Terms';
 export { default as PrivacyPolicy } from './Home/PrivacyPolicy';
-export { default as Preview } from './Home/Preview';
-export { default as Guide } from './Home/Guide';
+
 export { default as Analyze } from './Home/Analyze';
 export { default as Detail } from './Home/Detail';
 export { default as History } from './Home/History';

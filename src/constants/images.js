@@ -141,4 +141,5 @@ export default {
   classicals: require('../assets/images/classicals.png'),
   pops: require('../assets/images/pops.png'),
   tambourine: require('../assets/images/tambourine.png'),
+  zip: require('../assets/images/zip.png'),
 };
