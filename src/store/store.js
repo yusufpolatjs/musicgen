@@ -28,6 +28,7 @@ class Store {
   oneSignalId = '';
   userData = {};
   completePersistLoading = false;
+  rateForce = true;
   userToken = '';
   analysis_summaries = [];
   chatData = null;

@@ -88,6 +88,7 @@ const HandleRequest = {
         store.update('isBanned', user?.is_banned);
         store.update('appConfig', config);
         store.update('freeTrial', config?.free_trial || false);
+        store.update('rateForce', config?.rate_module || false);
         store.update(
           'LayoutPremiumStatus',
           Object.keys(layout_premium_status)?.length < 1

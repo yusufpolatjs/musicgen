@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import {
   View,
   Text,
@@ -32,12 +33,6 @@ const Main = observer(
     route: { params },
   }) => {
     useEffect(() => {
-      const backAction = () => {
-        if (isFocused()) {
-          return true;
-        }
-        return false;
-      };
       OneSignalPrompt();
       CheckNotification();
 
@@ -55,13 +50,29 @@ const Main = observer(
           requestTracking();
         }, 1000);
       }
-
-      const backHandler = BackHandler.addEventListener(
-        'hardwareBackPress',
-        backAction,
-      );
-      return () => backHandler.remove();
     }, []);
+
+    useFocusEffect(
+      useCallback(() => {
+        const onBackPress = () => true;
+        const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+        // rateForce true ve isRating false ise rate modal'ını aç
+
+        if (store.rateForce && !store.isRating) {
+
+          setTimeout(() => {
+            store.update('RateModal', true);
+          }, 500); // Sayfa yüklendikten 500ms sonra aç
+        } else {
+          // ('❌ Rate Modal açılmayacak');
+        }
+
+        return () => subscription?.remove();
+      }, [])
+    );
+
+
 
 
 
@@ -269,15 +280,17 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.bold,
   },
   heroCard: {
-    marginHorizontal: wp(5),
+
     borderRadius: wp(4),
     paddingVertical: hp(2.5),
     paddingHorizontal: wp(5),
     marginBottom: hp(2.5),
+    height: hp(28),
     width: wp(100),
     display: 'flex',
-    alignSelf: 'center',
-    height: hp(30),
+    alignItems: 'flex-start',
+
+
   },
   heroTitle: {
     fontSize: RFValue(16),
@@ -285,7 +298,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     marginBottom: hp(0.5),
     lineHeight: RFValue(22),
-    paddingHorizontal: wp(1),
+    paddingRight: wp(8),
   },
   heroSubtitle: {
     fontSize: RFValue(14),

@@ -74,9 +74,20 @@ const RateModal = observer(props => {
       isVisible={isVisible}
       animationType={ModalAnimationType.SLIDE_FROM_BOTTOM}
       position={ModalPosition.BOTTOM}
-      swipeDirection={SwipeDirection.BOTTOM}
+      onBackdropPress={() => {
+        if (!store.rateForce) {
+          close();
+        }
+      }}
+      onBackButtonPress={() => {
+        if (!store.rateForce) {
+          close();
+        }
+      }}
+      swipeDirection={store.rateForce ? null : SwipeDirection.BOTTOM}
       animationInTiming={800}
       animationOutTiming={400}
+
       backdropColor="rgba(0, 0, 0, 0.8)">
       <View
         style={[
@@ -141,13 +152,15 @@ const RateModal = observer(props => {
           )}
         </TouchableOpacity>
 
-        <TouchableOpacity
-          onPress={() => [close()]}
-          style={{ marginBottom: hp(3), marginTop: hp(2) }}>
-          <Text style={[styles.cancelText, { color: "#FFFFFF" }]}>
-            {Lang.Rate_Text_04}
-          </Text>
-        </TouchableOpacity>
+        {!store.rateForce && (
+          <TouchableOpacity
+            onPress={() => [close()]}
+            style={{ marginBottom: hp(3), marginTop: hp(2) }}>
+            <Text style={[styles.cancelText, { color: "#FFFFFF" }]}>
+              {Lang.Rate_Text_04}
+            </Text>
+          </TouchableOpacity>
+        )}
       </View>
     </Modal>
   );
